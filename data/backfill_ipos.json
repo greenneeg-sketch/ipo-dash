@@ -1,6 +1,2323 @@
 {
  "items": [
   {
+   "id": "01649620",
+   "name": "아우토크립트",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250702000145",
+   "prosp_no": "20250702000147",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000145",
+   "underwriters": [
+    "대신증권"
+   ],
+   "subStart": "2025-07-03",
+   "subEnd": "2025-07-04",
+   "bandLow": 18700.0,
+   "bandHigh": 22000.0,
+   "offerPrice": 22000.0,
+   "band": "상단",
+   "float": 35.9,
+   "refund": "2025-07-08"
+  },
+  {
+   "id": "01906552",
+   "name": "엘에스스팩1호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20250707000041",
+   "prosp_no": "20250707000042",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250707000041",
+   "underwriters": [
+    "엘에스증권"
+   ],
+   "subStart": "2025-07-08",
+   "subEnd": "2025-07-09",
+   "offerPrice": 2000.0,
+   "instComp": 1254.36,
+   "refund": "2025-07-11"
+  },
+  {
+   "id": "01884065",
+   "name": "디비금융제14호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20250709000265",
+   "prosp_no": "20250709000268",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250709000265",
+   "underwriters": [
+    "DB증권"
+   ],
+   "subStart": "2025-07-10",
+   "subEnd": "2025-07-11",
+   "offerPrice": 2000.0,
+   "refund": "2025-07-15"
+  },
+  {
+   "id": "01380578",
+   "name": "도우인시스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250711000117",
+   "prosp_no": "20250711000123",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250711000117",
+   "underwriters": [
+    "키움증권"
+   ],
+   "subStart": "2025-07-14",
+   "subEnd": "2025-07-15",
+   "bandLow": 29000.0,
+   "bandHigh": 32000.0,
+   "offerPrice": 32000.0,
+   "band": "상단",
+   "float": 26.58,
+   "instComp": 785.41,
+   "refund": "2025-07-17"
+  },
+  {
+   "id": "01708163",
+   "name": "엔알비",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250716000293",
+   "prosp_no": "20250716000294",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250716000293",
+   "underwriters": [
+    "NH투자증권"
+   ],
+   "subStart": "2025-07-17",
+   "subEnd": "2025-07-18",
+   "bandLow": 18000.0,
+   "bandHigh": 21000.0,
+   "offerPrice": 21000.0,
+   "band": "상단",
+   "lockup": 0.77,
+   "float": 100.0,
+   "refund": "2025-07-22"
+  },
+  {
+   "id": "01688568",
+   "name": "프로티나",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250716000125",
+   "prosp_no": "20250716000126",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250716000125",
+   "underwriters": [
+    "한국투자증권"
+   ],
+   "subStart": "2025-07-18",
+   "subEnd": "2025-07-21",
+   "bandLow": 11000.0,
+   "bandHigh": 14000.0,
+   "offerPrice": 14000.0,
+   "band": "상단",
+   "lockup": 8.11,
+   "float": 31.49,
+   "refund": "2025-07-23"
+  },
+  {
+   "id": "00182696",
+   "name": "대한조선",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250721000031",
+   "prosp_no": "20250721000037",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250721000031",
+   "underwriters": [
+    "케이비증권",
+    "NH투자증권",
+    "신영증권"
+   ],
+   "subStart": "2025-07-22",
+   "subEnd": "2025-07-23",
+   "bandLow": 42000.0,
+   "bandHigh": 50000.0,
+   "offerPrice": 50000.0,
+   "band": "상단",
+   "refund": "2025-07-25"
+  },
+  {
+   "id": "01906598",
+   "name": "하나35호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20250724000460",
+   "prosp_no": "20250724000463",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250724000460",
+   "underwriters": [
+    "하나증권"
+   ],
+   "subStart": "2025-07-25",
+   "subEnd": "2025-07-28",
+   "offerPrice": 2000.0,
+   "refund": "2025-07-30"
+  },
+  {
+   "id": "00914341",
+   "name": "아이티켐",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250725000509",
+   "prosp_no": "20250725000522",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250725000509",
+   "underwriters": [
+    "케이비증권"
+   ],
+   "subStart": "2025-07-28",
+   "subEnd": "2025-07-29",
+   "bandLow": 14500.0,
+   "bandHigh": 16100.0,
+   "offerPrice": 16100.0,
+   "band": "상단",
+   "refund": "2025-07-31"
+  },
+  {
+   "id": "01577952",
+   "name": "지투지바이오",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250804000127",
+   "prosp_no": "20250804000135",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250804000127",
+   "underwriters": [],
+   "subStart": "2025-08-05",
+   "subEnd": "2025-08-06",
+   "bandLow": 48000.0,
+   "bandHigh": 58000.0,
+   "offerPrice": 58000.0,
+   "band": "상단",
+   "lockup": 15.64,
+   "float": 35.41,
+   "instComp": 810.6,
+   "refund": "2025-08-08"
+  },
+  {
+   "id": "00141583",
+   "name": "삼양컴텍",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250801000255",
+   "prosp_no": "20250801000918",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000255",
+   "underwriters": [
+    "신한투자증권",
+    "NH투자증권"
+   ],
+   "subStart": "2025-08-05",
+   "subEnd": "2025-08-06",
+   "bandLow": 6600.0,
+   "bandHigh": 7700.0,
+   "offerPrice": 7700.0,
+   "band": "상단",
+   "lockup": 48.37,
+   "refund": "2025-08-08"
+  },
+  {
+   "id": "01910324",
+   "name": "교보18호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20250731000306",
+   "prosp_no": "20250731000309",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250731000306",
+   "underwriters": [
+    "교보증권"
+   ],
+   "subStart": "2025-08-05",
+   "subEnd": "2025-08-06",
+   "offerPrice": 2000.0,
+   "refund": "2025-08-08"
+  },
+  {
+   "id": "00991298",
+   "name": "씨이랩",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250804000017",
+   "prosp_no": "20250804000020",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250804000017",
+   "underwriters": [
+    "NH투자증권"
+   ],
+   "subStart": "2025-08-06",
+   "subEnd": "2025-08-07",
+   "refund": "2025-08-11"
+  },
+  {
+   "id": "01294110",
+   "name": "에스엔시스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250805000193",
+   "prosp_no": "20250805000196",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250805000193",
+   "underwriters": [
+    "신한투자증권"
+   ],
+   "subStart": "2025-08-07",
+   "subEnd": "2025-08-08",
+   "bandLow": 27000.0,
+   "bandHigh": 30000.0,
+   "offerPrice": 30000.0,
+   "band": "상단",
+   "float": 62.1,
+   "refund": "2025-08-12"
+  },
+  {
+   "id": "00683061",
+   "name": "한라캐스트",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250808000359",
+   "prosp_no": "20250808000386",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250808000359",
+   "underwriters": [
+    "대신증권"
+   ],
+   "subStart": "2025-08-11",
+   "subEnd": "2025-08-12",
+   "bandLow": 5100.0,
+   "bandHigh": 5800.0,
+   "offerPrice": 5800.0,
+   "band": "상단",
+   "refund": "2025-08-14"
+  },
+  {
+   "id": "00185301",
+   "name": "제이피아이헬스케어",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250808000280",
+   "prosp_no": "20250808000285",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250808000280",
+   "underwriters": [
+    "키움증권"
+   ],
+   "subStart": "2025-08-11",
+   "subEnd": "2025-08-12",
+   "bandLow": 16500.0,
+   "bandHigh": 20000.0,
+   "offerPrice": 20000.0,
+   "band": "상단",
+   "lockup": 3.03,
+   "refund": "2025-08-14"
+  },
+  {
+   "id": "01565054",
+   "name": "그래피",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250808000191",
+   "prosp_no": "20250808000193",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250808000191",
+   "underwriters": [
+    "케이비증권",
+    "신한투자증권"
+   ],
+   "subStart": "2025-08-11",
+   "subEnd": "2025-08-12",
+   "bandLow": 17000.0,
+   "bandHigh": 20000.0,
+   "offerPrice": 15000.0,
+   "band": "하단미만",
+   "refund": "2025-08-14"
+  },
+  {
+   "id": "01910759",
+   "name": "삼성스팩10호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20250807000049",
+   "prosp_no": "20250807000053",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250807000049",
+   "underwriters": [
+    "삼성증권"
+   ],
+   "subStart": "2025-08-11",
+   "subEnd": "2025-08-12",
+   "offerPrice": 2000.0,
+   "instComp": 1017.78,
+   "refund": "2025-08-14"
+  },
+  {
+   "id": "01803635",
+   "name": "에스투더블유",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250909000313",
+   "prosp_no": "20250909000314",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250909000313",
+   "underwriters": [
+    "대신증권"
+   ],
+   "subStart": "2025-09-10",
+   "subEnd": "2025-09-11",
+   "bandLow": 11400.0,
+   "bandHigh": 13200.0,
+   "offerPrice": 13200.0,
+   "band": "상단",
+   "refund": "2025-09-15"
+  },
+  {
+   "id": "00179489",
+   "name": "명인제약",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20250917000210",
+   "prosp_no": "20250917000213",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250917000210",
+   "underwriters": [
+    "케이비증권"
+   ],
+   "subStart": "2025-09-18",
+   "subEnd": "2025-09-19",
+   "bandLow": 45000.0,
+   "bandHigh": 58000.0,
+   "offerPrice": 58000.0,
+   "band": "상단",
+   "float": 100.0,
+   "refund": "2025-09-23"
+  },
+  {
+   "id": "01935183",
+   "name": "삼성스팩11호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20250918000257",
+   "prosp_no": "20250918000264",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250918000257",
+   "underwriters": [
+    "삼성증권"
+   ],
+   "subStart": "2025-09-19",
+   "subEnd": "2025-09-22",
+   "offerPrice": 2000.0,
+   "instComp": 1091.43,
+   "refund": "2025-09-24"
+  },
+  {
+   "id": "01934935",
+   "name": "KB제33호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20250918000343",
+   "prosp_no": "20250918000310",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250918000343",
+   "underwriters": [
+    "케이비증권"
+   ],
+   "subStart": "2025-09-22",
+   "subEnd": "2025-09-23",
+   "offerPrice": 2000.0,
+   "refund": "2025-09-25"
+  },
+  {
+   "id": "01810477",
+   "name": "노타",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251022000314",
+   "prosp_no": "20251022000316",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251022000314",
+   "underwriters": [
+    "미래에셋증권"
+   ],
+   "subStart": "2025-10-23",
+   "subEnd": "2025-10-24",
+   "bandLow": 7600.0,
+   "bandHigh": 9100.0,
+   "offerPrice": 9100.0,
+   "band": "상단",
+   "float": 29.1,
+   "instComp": 1058.2,
+   "refund": "2025-10-28"
+  },
+  {
+   "id": "01745173",
+   "name": "이노테크",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251024000268",
+   "prosp_no": "20251024000272",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251024000268",
+   "underwriters": [
+    "케이비증권"
+   ],
+   "subStart": "2025-10-27",
+   "subEnd": "2025-10-28",
+   "bandLow": 12900.0,
+   "bandHigh": 14700.0,
+   "offerPrice": 14700.0,
+   "band": "상단",
+   "float": 67.5,
+   "instComp": 1072.41,
+   "refund": "2025-10-30"
+  },
+  {
+   "id": "01786958",
+   "name": "큐리오시스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251103000098",
+   "prosp_no": "20251103000101",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251103000098",
+   "underwriters": [
+    "키움증권"
+   ],
+   "subStart": "2025-11-04",
+   "subEnd": "2025-11-05",
+   "bandLow": 18000.0,
+   "bandHigh": 22000.0,
+   "offerPrice": 22000.0,
+   "band": "상단",
+   "lockup": 67.57,
+   "float": 32.96,
+   "refund": "2025-11-07"
+  },
+  {
+   "id": "01010615",
+   "name": "세나테크놀로지",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251031000250",
+   "prosp_no": "20251031000255",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251031000250",
+   "underwriters": [
+    "케이비증권",
+    "신한투자증권"
+   ],
+   "subStart": "2025-11-04",
+   "subEnd": "2025-11-05",
+   "bandLow": 47500.0,
+   "bandHigh": 56800.0,
+   "offerPrice": 56800.0,
+   "band": "상단",
+   "lockup": 17.04,
+   "float": 63.78,
+   "instComp": 976.92,
+   "refund": "2025-11-07"
+  },
+  {
+   "id": "01138364",
+   "name": "더핑크퐁컴퍼니",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251105000307",
+   "prosp_no": "20251105000308",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251105000307",
+   "underwriters": [
+    "미래에셋증권",
+    "삼성증권"
+   ],
+   "subStart": "2025-11-06",
+   "subEnd": "2025-11-07",
+   "bandLow": 32000.0,
+   "bandHigh": 38000.0,
+   "offerPrice": 38000.0,
+   "band": "상단",
+   "lockup": 30.42,
+   "float": 33.84,
+   "instComp": 615.89,
+   "refund": "2025-11-11"
+  },
+  {
+   "id": "00677486",
+   "name": "그린광학",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251105000064",
+   "prosp_no": "20251105000066",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251105000064",
+   "underwriters": [
+    "신영증권"
+   ],
+   "subStart": "2025-11-06",
+   "subEnd": "2025-11-07",
+   "bandLow": 14000.0,
+   "bandHigh": 16000.0,
+   "offerPrice": 16000.0,
+   "band": "상단",
+   "lockup": 65.43,
+   "float": 36.46,
+   "instComp": 962.34,
+   "refund": "2025-11-11"
+  },
+  {
+   "id": "01529982",
+   "name": "씨엠티엑스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251107000432",
+   "prosp_no": "20251107000443",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251107000432",
+   "underwriters": [
+    "미래에셋증권"
+   ],
+   "subStart": "2025-11-10",
+   "subEnd": "2025-11-11",
+   "bandLow": 51000.0,
+   "bandHigh": 60500.0,
+   "offerPrice": 60500.0,
+   "band": "상단",
+   "float": 32.0,
+   "instComp": 756.19,
+   "refund": "2025-11-13"
+  },
+  {
+   "id": "01933981",
+   "name": "비엔케이제3호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20251110000136",
+   "prosp_no": "20251110000259",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251110000136",
+   "underwriters": [
+    "BNK투자증권"
+   ],
+   "subStart": "2025-11-11",
+   "subEnd": "2025-11-12",
+   "offerPrice": 2000.0,
+   "instComp": 971.64,
+   "refund": "2025-11-14"
+  },
+  {
+   "id": "01194607",
+   "name": "비츠로넥스텍",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251110000233",
+   "prosp_no": "20251110000238",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251110000233",
+   "underwriters": [
+    "NH투자증권",
+    "교보증권"
+   ],
+   "subStart": "2025-11-11",
+   "subEnd": "2025-11-12",
+   "bandLow": 5900.0,
+   "bandHigh": 6900.0,
+   "offerPrice": 6900.0,
+   "band": "상단",
+   "lockup": 29.76,
+   "refund": "2025-11-14"
+  },
+  {
+   "id": "01945339",
+   "name": "신영스팩11호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20251112000356",
+   "prosp_no": "20251112000416",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251112000356",
+   "underwriters": [
+    "신영증권"
+   ],
+   "subStart": "2025-11-13",
+   "subEnd": "2025-11-14",
+   "offerPrice": 2000.0,
+   "lockup": 2.56,
+   "instComp": 1092.11,
+   "refund": "2025-11-18"
+  },
+  {
+   "id": "01947072",
+   "name": "미래에셋비전스팩8호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20251114003049",
+   "prosp_no": "20251114003075",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114003049",
+   "underwriters": [
+    "미래에셋증권"
+   ],
+   "subStart": "2025-11-17",
+   "subEnd": "2025-11-18",
+   "offerPrice": 2000.0,
+   "instComp": 1059.29,
+   "refund": "2025-11-20"
+  },
+  {
+   "id": "01381805",
+   "name": "아로마티카",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251117000056",
+   "prosp_no": "20251117000058",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251117000056",
+   "underwriters": [
+    "신한투자증권"
+   ],
+   "subStart": "2025-11-18",
+   "subEnd": "2025-11-19",
+   "bandLow": 6000.0,
+   "bandHigh": 8000.0,
+   "offerPrice": 8000.0,
+   "band": "상단",
+   "float": 31.37,
+   "instComp": 1152.98,
+   "refund": "2025-11-21"
+  },
+  {
+   "id": "01946596",
+   "name": "미래에셋비전스팩9호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20251118000251",
+   "prosp_no": "20251118000265",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251118000251",
+   "underwriters": [
+    "미래에셋증권"
+   ],
+   "subStart": "2025-11-19",
+   "subEnd": "2025-11-20",
+   "offerPrice": 2000.0,
+   "instComp": 1059.29,
+   "refund": "2025-11-24"
+  },
+  {
+   "id": "01946532",
+   "name": "삼성스팩12호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20251117000033",
+   "prosp_no": "20251117000034",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251117000033",
+   "underwriters": [
+    "삼성증권"
+   ],
+   "subStart": "2025-11-19",
+   "subEnd": "2025-11-20",
+   "offerPrice": 2000.0,
+   "instComp": 1015.37,
+   "refund": "2025-11-24"
+  },
+  {
+   "id": "01781999",
+   "name": "에임드바이오",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251120000438",
+   "prosp_no": "20251120000448",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251120000438",
+   "underwriters": [
+    "미래에셋증권"
+   ],
+   "subStart": "2025-11-21",
+   "subEnd": "2025-11-24",
+   "bandLow": 9000.0,
+   "bandHigh": 11000.0,
+   "offerPrice": 11000.0,
+   "band": "상단",
+   "float": 24.14,
+   "instComp": 671.98,
+   "refund": "2025-11-26"
+  },
+  {
+   "id": "01931585",
+   "name": "엔에이치스팩32호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20251121000112",
+   "prosp_no": "20251121000115",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251121000112",
+   "underwriters": [
+    "NH투자증권"
+   ],
+   "subStart": "2025-11-24",
+   "subEnd": "2025-11-25",
+   "offerPrice": 2000.0,
+   "lockup": 2.58,
+   "refund": "2025-11-27"
+  },
+  {
+   "id": "01671285",
+   "name": "쿼드메디슨",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251201000475",
+   "prosp_no": "20251201000478",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251201000475",
+   "underwriters": [
+    "NH투자증권"
+   ],
+   "subStart": "2025-11-25",
+   "subEnd": "2025-11-26",
+   "bandLow": 12000.0,
+   "bandHigh": 15000.0,
+   "offerPrice": 15000.0,
+   "band": "상단",
+   "lockup": 17.82,
+   "refund": "2025-11-28"
+  },
+  {
+   "id": "01784677",
+   "name": "키움히어로제1호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20251128002136",
+   "prosp_no": "20251128002140",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251128002136",
+   "underwriters": [
+    "키움증권"
+   ],
+   "subStart": "2025-12-01",
+   "subEnd": "2025-12-02",
+   "offerPrice": 2000.0,
+   "lockup": 0.0,
+   "refund": "2025-12-04"
+  },
+  {
+   "id": "01817920",
+   "name": "페스카로",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251128001952",
+   "prosp_no": "20251128001954",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251128001952",
+   "underwriters": [
+    "NH투자증권",
+    "한화투자증권"
+   ],
+   "subStart": "2025-12-01",
+   "subEnd": "2025-12-02",
+   "bandLow": 12500.0,
+   "bandHigh": 15500.0,
+   "offerPrice": 15500.0,
+   "band": "상단",
+   "float": 67.82,
+   "refund": "2025-12-04"
+  },
+  {
+   "id": "01954832",
+   "name": "유진스팩12호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20251201000451",
+   "prosp_no": "20251201000430",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251201000451",
+   "underwriters": [
+    "유진증권"
+   ],
+   "subStart": "2025-12-02",
+   "subEnd": "2025-12-03",
+   "offerPrice": 2000.0,
+   "instComp": 131.36,
+   "refund": "2025-12-05"
+  },
+  {
+   "id": "01211889",
+   "name": "이지스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251201000405",
+   "prosp_no": "20251201000407",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251201000405",
+   "underwriters": [
+    "NH투자증권"
+   ],
+   "subStart": "2025-12-02",
+   "subEnd": "2025-12-03",
+   "bandLow": 13000.0,
+   "bandHigh": 15000.0,
+   "offerPrice": 15000.0,
+   "band": "상단",
+   "lockup": 6.31,
+   "refund": "2025-12-05"
+  },
+  {
+   "id": "01949140",
+   "name": "교보19호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20251201000391",
+   "prosp_no": "20251201000394",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251201000391",
+   "underwriters": [
+    "교보증권"
+   ],
+   "subStart": "2025-12-02",
+   "subEnd": "2025-12-03",
+   "offerPrice": 2000.0,
+   "refund": "2025-12-05"
+  },
+  {
+   "id": "00949161",
+   "name": "티엠씨",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251202000348",
+   "prosp_no": "20251202000352",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251202000348",
+   "underwriters": [
+    "미래에셋증권"
+   ],
+   "subStart": "2025-12-03",
+   "subEnd": "2025-12-04",
+   "bandLow": 8000.0,
+   "bandHigh": 9300.0,
+   "offerPrice": 9300.0,
+   "band": "상단",
+   "lockup": 53.42,
+   "instComp": 959.96,
+   "float": 21.55,
+   "refund": "2025-12-08"
+  },
+  {
+   "id": "01829819",
+   "name": "아크릴",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251203000194",
+   "prosp_no": "20251203000196",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251203000194",
+   "underwriters": [
+    "신한투자증권"
+   ],
+   "subStart": "2025-12-04",
+   "subEnd": "2025-12-05",
+   "bandLow": 17500.0,
+   "bandHigh": 19500.0,
+   "offerPrice": 19500.0,
+   "band": "상단",
+   "float": 36.3,
+   "instComp": 790.49,
+   "refund": "2025-12-09"
+  },
+  {
+   "id": "01958111",
+   "name": "메리츠제1호스팩",
+   "isSpac": true,
+   "isReit": true,
+   "rcept_no": "20251202000410",
+   "prosp_no": "20251202000413",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251202000410",
+   "underwriters": [
+    "메리츠증권"
+   ],
+   "subStart": "2025-12-04",
+   "subEnd": "2025-12-05",
+   "offerPrice": 2000.0,
+   "refund": "2025-12-09"
+  },
+  {
+   "id": "01787355",
+   "name": "나라스페이스테크놀로지",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251205000544",
+   "prosp_no": "20251205000537",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251205000544",
+   "underwriters": [
+    "삼성증권"
+   ],
+   "subStart": "2025-12-08",
+   "subEnd": "2025-12-09",
+   "bandLow": 13100.0,
+   "bandHigh": 16500.0,
+   "offerPrice": 16500.0,
+   "band": "상단",
+   "refund": "2025-12-11"
+  },
+  {
+   "id": "01949584",
+   "name": "IBKS제25호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20251208000109",
+   "prosp_no": "20251208000119",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251208000109",
+   "underwriters": [
+    "아이비케이투자증권"
+   ],
+   "subStart": "2025-12-09",
+   "subEnd": "2025-12-10",
+   "offerPrice": 2000.0,
+   "refund": "2025-12-12"
+  },
+  {
+   "id": "01596920",
+   "name": "알지노믹스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251205000229",
+   "prosp_no": "20251205000237",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251205000229",
+   "underwriters": [
+    "삼성증권",
+    "NH투자증권"
+   ],
+   "subStart": "2025-12-09",
+   "subEnd": "2025-12-10",
+   "bandLow": 17000.0,
+   "bandHigh": 22500.0,
+   "offerPrice": 22500.0,
+   "band": "상단",
+   "float": 35.27,
+   "refund": "2025-12-12"
+  },
+  {
+   "id": "01948220",
+   "name": "미래에셋비전스팩11호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20251209000369",
+   "prosp_no": "20251209000372",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251209000369",
+   "underwriters": [
+    "미래에셋증권"
+   ],
+   "subStart": "2025-12-10",
+   "subEnd": "2025-12-11",
+   "offerPrice": 2000.0,
+   "refund": "2025-12-15"
+  },
+  {
+   "id": "01370322",
+   "name": "삼진식품",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251210000477",
+   "prosp_no": "20251210000481",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251210000477",
+   "underwriters": [
+    "대신증권"
+   ],
+   "subStart": "2025-12-11",
+   "subEnd": "2025-12-12",
+   "bandLow": 6700.0,
+   "bandHigh": 7600.0,
+   "offerPrice": 7600.0,
+   "band": "상단",
+   "refund": "2025-12-16"
+  },
+  {
+   "id": "01949195",
+   "name": "하나36호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20251209000219",
+   "prosp_no": "20251209000220",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251209000219",
+   "underwriters": [
+    "하나증권"
+   ],
+   "subStart": "2025-12-11",
+   "subEnd": "2025-12-12",
+   "offerPrice": 2000.0,
+   "instComp": 1076.96,
+   "refund": "2025-12-16"
+  },
+  {
+   "id": "01949469",
+   "name": "미래에셋비전스팩10호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20251211000320",
+   "prosp_no": "20251211000330",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251211000320",
+   "underwriters": [
+    "미래에셋증권"
+   ],
+   "subStart": "2025-12-12",
+   "subEnd": "2025-12-15",
+   "offerPrice": 2000.0,
+   "instComp": 1137.49,
+   "refund": "2025-12-17"
+  },
+  {
+   "id": "01385005",
+   "name": "리브스메드",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251212000518",
+   "prosp_no": "20251212000519",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251212000518",
+   "underwriters": [
+    "삼성증권",
+    "미래에셋증권"
+   ],
+   "subStart": "2025-12-15",
+   "subEnd": "2025-12-16",
+   "bandLow": 44000.0,
+   "bandHigh": 55000.0,
+   "offerPrice": 55000.0,
+   "band": "상단",
+   "refund": "2025-12-18"
+  },
+  {
+   "id": "01627363",
+   "name": "세미파이브",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20251217000146",
+   "prosp_no": "20251217000148",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251217000146",
+   "underwriters": [
+    "삼성증권",
+    "유비에스증권리미티드(영업소)"
+   ],
+   "subStart": "2025-12-18",
+   "subEnd": "2025-12-19",
+   "bandLow": 21000.0,
+   "bandHigh": 24000.0,
+   "offerPrice": 24000.0,
+   "band": "상단",
+   "float": 36.96,
+   "refund": "2025-12-23"
+  },
+  {
+   "id": "01957909",
+   "name": "삼성스팩13호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20260109000085",
+   "prosp_no": "20260109000087",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000085",
+   "underwriters": [
+    "삼성증권"
+   ],
+   "subStart": "2026-01-12",
+   "subEnd": "2026-01-13",
+   "offerPrice": 2000.0,
+   "instComp": 1159.11,
+   "refund": "2026-01-15"
+  },
+  {
+   "id": "01516933",
+   "name": "덕양에너젠",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260119000297",
+   "prosp_no": "20260119000299",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260119000297",
+   "underwriters": [
+    "NH투자증권",
+    "미래에셋증권"
+   ],
+   "subStart": "2026-01-20",
+   "subEnd": "2026-01-21",
+   "bandLow": 8500.0,
+   "bandHigh": 10000.0,
+   "offerPrice": 10000.0,
+   "band": "상단",
+   "refund": "2026-01-23"
+  },
+  {
+   "id": "00545734",
+   "name": "아미코젠",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260204000174",
+   "prosp_no": "20260204000175",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260204000174",
+   "underwriters": [
+    "키움증권",
+    "한양증권"
+   ],
+   "subStart": "2026-02-06",
+   "subEnd": "2026-02-09",
+   "offerPrice": 2010.0,
+   "refund": "2026-02-11"
+  },
+  {
+   "id": "01203312",
+   "name": "케이뱅크",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260212001569",
+   "prosp_no": "20260212001582",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260212001569",
+   "underwriters": [
+    "NH투자증권",
+    "삼성증권",
+    "신한투자증권"
+   ],
+   "subStart": "2026-02-20",
+   "subEnd": "2026-02-23",
+   "bandLow": 8300.0,
+   "bandHigh": 9500.0,
+   "offerPrice": 8300.0,
+   "band": "하단",
+   "lockup": 12.39,
+   "float": 36.35,
+   "refund": "2026-02-25"
+  },
+  {
+   "id": "01379563",
+   "name": "에스팀",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260220002549",
+   "prosp_no": "20260220001638",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260220002549",
+   "underwriters": [
+    "한국투자증권"
+   ],
+   "subStart": "2026-02-23",
+   "subEnd": "2026-02-24",
+   "bandLow": 7000.0,
+   "bandHigh": 8500.0,
+   "offerPrice": 8500.0,
+   "band": "상단",
+   "lockup": 42.45,
+   "float": 34.69,
+   "refund": "2026-02-26"
+  },
+  {
+   "id": "01554508",
+   "name": "액스비스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260219002041",
+   "prosp_no": "20260219002071",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002041",
+   "underwriters": [
+    "미래에셋증권"
+   ],
+   "subStart": "2026-02-23",
+   "subEnd": "2026-02-24",
+   "bandLow": 10100.0,
+   "bandHigh": 11500.0,
+   "offerPrice": 11500.0,
+   "band": "상단",
+   "lockup": 75.7,
+   "instComp": 1124.21,
+   "refund": "2026-02-26"
+  },
+  {
+   "id": "01782183",
+   "name": "카나프테라퓨틱스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260304001111",
+   "prosp_no": "20260304001117",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260304001111",
+   "underwriters": [
+    "한국투자증권"
+   ],
+   "subStart": "2026-03-05",
+   "subEnd": "2026-03-06",
+   "bandLow": 16000.0,
+   "bandHigh": 20000.0,
+   "offerPrice": 20000.0,
+   "band": "상단",
+   "lockup": 76.1,
+   "float": 40.72,
+   "refund": "2026-03-10"
+  },
+  {
+   "id": "01859500",
+   "name": "아이엠바이오로직스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260310002450",
+   "prosp_no": "20260310002460",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002450",
+   "underwriters": [
+    "한국투자증권",
+    "신한투자증권"
+   ],
+   "subStart": "2026-03-11",
+   "subEnd": "2026-03-12",
+   "bandLow": 19000.0,
+   "bandHigh": 26000.0,
+   "offerPrice": 26000.0,
+   "band": "상단",
+   "lockup": 76.01,
+   "refund": "2026-03-16"
+  },
+  {
+   "id": "01445024",
+   "name": "한패스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260313000882",
+   "prosp_no": "20260313000893",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000882",
+   "underwriters": [
+    "한국투자증권",
+    "대신증권"
+   ],
+   "subStart": "2026-03-16",
+   "subEnd": "2026-03-17",
+   "bandLow": 17000.0,
+   "bandHigh": 19000.0,
+   "offerPrice": 19000.0,
+   "band": "상단",
+   "lockup": 27.43,
+   "float": 31.63,
+   "refund": "2026-03-19"
+  },
+  {
+   "id": "01780608",
+   "name": "메쥬",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260313000313",
+   "prosp_no": "20260313000316",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000313",
+   "underwriters": [
+    "신한투자증권"
+   ],
+   "subStart": "2026-03-16",
+   "subEnd": "2026-03-17",
+   "bandLow": 16700.0,
+   "bandHigh": 21600.0,
+   "offerPrice": 21600.0,
+   "band": "상단",
+   "lockup": 75.4,
+   "float": 33.0,
+   "instComp": 1108.93,
+   "refund": "2026-03-19"
+  },
+  {
+   "id": "01965698",
+   "name": "엔에이치스팩33호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20260316000194",
+   "prosp_no": "20260316000201",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316000194",
+   "underwriters": [
+    "NH투자증권"
+   ],
+   "subStart": "2026-03-17",
+   "subEnd": "2026-03-18",
+   "offerPrice": 2000.0,
+   "lockup": 0.0,
+   "refund": "2026-03-20"
+  },
+  {
+   "id": "01963520",
+   "name": "신한제17호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20260318000197",
+   "prosp_no": "20260318000201",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000197",
+   "underwriters": [
+    "신한투자증권"
+   ],
+   "subStart": "2026-03-19",
+   "subEnd": "2026-03-20",
+   "offerPrice": 2000.0,
+   "lockup": 0.0,
+   "refund": "2026-03-24"
+  },
+  {
+   "id": "01685677",
+   "name": "리센스메디컬",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260318000036",
+   "prosp_no": "20260318000042",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000036",
+   "underwriters": [
+    "한국투자증권",
+    "케이비증권"
+   ],
+   "subStart": "2026-03-19",
+   "subEnd": "2026-03-20",
+   "bandLow": 9000.0,
+   "bandHigh": 11000.0,
+   "offerPrice": 11000.0,
+   "band": "상단",
+   "lockup": 63.92,
+   "instComp": 1352.63,
+   "refund": "2026-03-24"
+  },
+  {
+   "id": "01985203",
+   "name": "교보20호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20260319000747",
+   "prosp_no": "20260319000821",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000747",
+   "underwriters": [
+    "교보증권"
+   ],
+   "subStart": "2026-03-23",
+   "subEnd": "2026-03-24",
+   "offerPrice": 2000.0,
+   "refund": "2026-03-26"
+  },
+  {
+   "id": "01869710",
+   "name": "인벤테라",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260319000436",
+   "prosp_no": "20260319000443",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000436",
+   "underwriters": [
+    "NH투자증권",
+    "유진증권"
+   ],
+   "subStart": "2026-03-23",
+   "subEnd": "2026-03-24",
+   "bandLow": 12100.0,
+   "bandHigh": 16600.0,
+   "offerPrice": 16600.0,
+   "band": "상단",
+   "refund": "2026-03-26"
+  },
+  {
+   "id": "01964246",
+   "name": "키움히어로제2호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20260413001535",
+   "prosp_no": "20260413001537",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260413001535",
+   "underwriters": [
+    "키움증권"
+   ],
+   "subStart": "2026-04-14",
+   "subEnd": "2026-04-15",
+   "offerPrice": 2000.0,
+   "lockup": 0.04,
+   "refund": "2026-04-17"
+  },
+  {
+   "id": "01279698",
+   "name": "채비",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260417000590",
+   "prosp_no": "20260417000497",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260417000590",
+   "underwriters": [
+    "케이비증권",
+    "삼성증권",
+    "대신증권",
+    "하나증권"
+   ],
+   "subStart": "2026-04-20",
+   "subEnd": "2026-04-21",
+   "bandLow": 12300.0,
+   "bandHigh": 15300.0,
+   "offerPrice": 12300.0,
+   "band": "하단",
+   "refund": "2026-04-23"
+  },
+  {
+   "id": "01963140",
+   "name": "신한제18호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20260417000082",
+   "prosp_no": "20260417000093",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260417000082",
+   "underwriters": [
+    "신한투자증권"
+   ],
+   "subStart": "2026-04-20",
+   "subEnd": "2026-04-21",
+   "offerPrice": 2000.0,
+   "lockup": 0.0,
+   "refund": "2026-04-23"
+  },
+  {
+   "id": "01802928",
+   "name": "코스모로보틱스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260424000527",
+   "prosp_no": "20260424000530",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260424000527",
+   "underwriters": [
+    "유진증권",
+    "NH투자증권",
+    "유안타증권"
+   ],
+   "subStart": "2026-04-27",
+   "subEnd": "2026-04-28",
+   "bandLow": 5300.0,
+   "bandHigh": 6000.0,
+   "offerPrice": 6000.0,
+   "band": "상단",
+   "refund": "2026-04-30"
+  },
+  {
+   "id": "01565364",
+   "name": "폴레드",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260430000407",
+   "prosp_no": "20260430000415",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260430000407",
+   "underwriters": [
+    "NH투자증권"
+   ],
+   "subStart": "2026-05-04",
+   "subEnd": "2026-05-06",
+   "bandLow": 4100.0,
+   "bandHigh": 5000.0,
+   "offerPrice": 5000.0,
+   "band": "상단",
+   "refund": "2026-05-08"
+  },
+  {
+   "id": "01709065",
+   "name": "마키나락스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260508000911",
+   "prosp_no": "20260508000924",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260508000911",
+   "underwriters": [
+    "미래에셋증권",
+    "현대차증권"
+   ],
+   "subStart": "2026-05-11",
+   "subEnd": "2026-05-12",
+   "bandLow": 12500.0,
+   "bandHigh": 15000.0,
+   "offerPrice": 15000.0,
+   "band": "상단",
+   "refund": "2026-05-14"
+  },
+  {
+   "id": "01976418",
+   "name": "대신밸런스제20호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20260521000525",
+   "prosp_no": "20260521000518",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260521000525",
+   "underwriters": [
+    "대신증권"
+   ],
+   "subStart": "2026-05-22",
+   "subEnd": "2026-05-26",
+   "offerPrice": 2000.0,
+   "instComp": 1327.13,
+   "refund": "2026-05-28"
+  },
+  {
+   "id": "01755259",
+   "name": "피스피스스튜디오",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260522000571",
+   "prosp_no": "20260522000577",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260522000571",
+   "underwriters": [
+    "미래에셋증권",
+    "NH투자증권"
+   ],
+   "subStart": "2026-05-26",
+   "subEnd": "2026-05-27",
+   "bandLow": 19000.0,
+   "bandHigh": 21500.0,
+   "offerPrice": 21500.0,
+   "band": "상단",
+   "float": 40.63,
+   "instComp": 847.76,
+   "refund": "2026-05-29"
+  },
+  {
+   "id": "01989041",
+   "name": "메리츠제2호스팩",
+   "isSpac": true,
+   "isReit": true,
+   "rcept_no": "20260608000229",
+   "prosp_no": "20260608000232",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260608000229",
+   "underwriters": [
+    "메리츠증권"
+   ],
+   "subStart": "2026-06-09",
+   "subEnd": "2026-06-10",
+   "offerPrice": 2000.0,
+   "refund": "2026-06-12"
+  },
+  {
+   "id": "01370517",
+   "name": "스트라드비젼",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260617000168",
+   "prosp_no": "20260617000171",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260617000168",
+   "underwriters": [
+    "케이비증권"
+   ],
+   "subStart": "2026-06-18",
+   "subEnd": "2026-06-19",
+   "bandLow": 12000.0,
+   "bandHigh": 14000.0,
+   "offerPrice": 12000.0,
+   "band": "하단",
+   "float": 10.54,
+   "refund": "2026-06-23"
+  },
+  {
+   "id": "00577593",
+   "name": "져스텍",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260616000249",
+   "prosp_no": "20260616000250",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260616000249",
+   "underwriters": [
+    "삼성증권"
+   ],
+   "subStart": "2026-06-18",
+   "subEnd": "2026-06-19",
+   "bandLow": 10500.0,
+   "bandHigh": 12500.0,
+   "offerPrice": 12500.0,
+   "band": "상단",
+   "float": 29.39,
+   "refund": "2026-06-23"
+  },
+  {
+   "id": "01987779",
+   "name": "한국제16호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20260619000190",
+   "prosp_no": "20260619000193",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260619000190",
+   "underwriters": [
+    "한국투자증권"
+   ],
+   "subStart": "2026-06-22",
+   "subEnd": "2026-06-23",
+   "offerPrice": 2000.0,
+   "lockup": 0.0,
+   "refund": "2026-06-25"
+  },
+  {
+   "id": "01379129",
+   "name": "매드업",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260622000382",
+   "prosp_no": "20260622000384",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260622000382",
+   "underwriters": [
+    "미래에셋증권"
+   ],
+   "subStart": "2026-06-23",
+   "subEnd": "2026-06-24",
+   "bandLow": 7000.0,
+   "bandHigh": 8000.0,
+   "offerPrice": 8000.0,
+   "band": "상단",
+   "refund": "2026-06-26"
+  },
+  {
+   "id": "01424261",
+   "name": "레몬헬스케어",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260623000235",
+   "prosp_no": "20260623000244",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260623000235",
+   "underwriters": [
+    "케이비증권"
+   ],
+   "subStart": "2026-06-24",
+   "subEnd": "2026-06-25",
+   "bandLow": 7500.0,
+   "bandHigh": 10000.0,
+   "offerPrice": 10000.0,
+   "band": "상단",
+   "refund": "2026-06-29"
+  },
+  {
+   "id": "01501764",
+   "name": "레메디",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260626000241",
+   "prosp_no": "20260626000243",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260626000241",
+   "underwriters": [
+    "케이비증권"
+   ],
+   "subStart": "2026-07-01",
+   "subEnd": "2026-07-02",
+   "bandLow": 17800.0,
+   "bandHigh": 20700.0,
+   "offerPrice": 20700.0,
+   "band": "상단",
+   "lockup": 17.93,
+   "instComp": 1146.41,
+   "refund": "2026-07-06"
+  },
+  {
+   "id": "00624244",
+   "name": "에이치엘지노믹스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260710000294",
+   "prosp_no": "20260710000298",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260710000294",
+   "underwriters": [
+    "케이비증권",
+    "아이비케이투자증권"
+   ],
+   "subStart": "2026-07-13",
+   "subEnd": "2026-07-14",
+   "bandLow": 18500.0,
+   "bandHigh": 21500.0,
+   "offerPrice": 21500.0,
+   "band": "상단",
+   "lockup": 1.91,
+   "refund": "2026-07-16"
+  },
+  {
+   "id": "01461730",
+   "name": "딜리셔스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260731000443",
+   "prosp_no": "20260731000431",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260731000443",
+   "underwriters": [
+    "한국투자증권"
+   ],
+   "subStart": "2026-08-03",
+   "subEnd": "2026-08-04",
+   "bandLow": 5000.0,
+   "bandHigh": 7000.0,
+   "offerPrice": 7000.0,
+   "band": "상단",
+   "lockup": 0.1,
+   "float": 36.89,
+   "instComp": 184.06,
+   "refund": "2026-08-06"
+  },
+  {
+   "id": "00920731",
+   "name": "케이앤에스아이앤씨",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260803000165",
+   "prosp_no": "20260803000167",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260803000165",
+   "underwriters": [
+    "아이비케이투자증권"
+   ],
+   "subStart": "2026-08-04",
+   "subEnd": "2026-08-05",
+   "bandLow": 9000.0,
+   "bandHigh": 11000.0,
+   "offerPrice": 11000.0,
+   "band": "상단",
+   "lockup": 0.78,
+   "instComp": 938.24,
+   "refund": "2026-08-07"
+  },
+  {
+   "id": "00229085",
+   "name": "기도산업",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260810000682",
+   "prosp_no": "20260810000684",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260810000682",
+   "underwriters": [
+    "미래에셋증권",
+    "삼성증권"
+   ],
+   "subStart": "2026-08-11",
+   "subEnd": "2026-08-12",
+   "bandLow": 24800.0,
+   "bandHigh": 28400.0,
+   "offerPrice": 28400.0,
+   "band": "상단",
+   "float": 32.41,
+   "instComp": 213.31,
+   "refund": "2026-08-14"
+  },
+  {
+   "id": "01588897",
+   "name": "니어스랩",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260811000060",
+   "prosp_no": "20260811000064",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260811000060",
+   "underwriters": [
+    "삼성증권"
+   ],
+   "subStart": "2026-08-12",
+   "subEnd": "2026-08-13",
+   "bandLow": 30000.0,
+   "bandHigh": 41200.0,
+   "offerPrice": 41200.0,
+   "band": "상단",
+   "float": 37.15,
+   "refund": "2026-08-18"
+  },
+  {
+   "id": "01947443",
+   "name": "해치텍",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260810000663",
+   "prosp_no": "20260810000669",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260810000663",
+   "underwriters": [
+    "DB증권"
+   ],
+   "subStart": "2026-08-12",
+   "subEnd": "2026-08-13",
+   "bandLow": 23000.0,
+   "bandHigh": 28000.0,
+   "offerPrice": 23000.0,
+   "band": "하단",
+   "lockup": 15.08,
+   "instComp": 101.91,
+   "refund": "2026-08-18"
+  },
+  {
+   "id": "01586923",
+   "name": "스카이랩스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260825000417",
+   "prosp_no": "20260825000414",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260825000417",
+   "underwriters": [
+    "한국투자증권"
+   ],
+   "subStart": "2026-08-26",
+   "subEnd": "2026-08-27",
+   "bandLow": 13000.0,
+   "bandHigh": 16000.0,
+   "offerPrice": 10000.0,
+   "band": "하단미만",
+   "lockup": 0.17,
+   "float": 27.26,
+   "instComp": 63.41,
+   "refund": "2026-08-31"
+  },
+  {
+   "id": "02030166",
+   "name": "엔에이치스팩34호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20260828000881",
+   "prosp_no": "20260828000900",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260828000881",
+   "underwriters": [
+    "NH투자증권"
+   ],
+   "subStart": "2026-09-01",
+   "subEnd": "2026-09-02",
+   "offerPrice": 2000.0,
+   "lockup": 0.0,
+   "refund": "2026-09-04"
+  },
+  {
+   "id": "00231691",
+   "name": "판타지오",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260812000852",
+   "prosp_no": null,
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260812000852",
+   "underwriters": [
+    "SK증권"
+   ],
+   "subStart": "2026-09-01",
+   "subEnd": "2026-09-02",
+   "offerPrice": 1693.0,
+   "refund": "2026-09-04"
+  },
+  {
+   "id": "01876251",
+   "name": "네오사피엔스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260909000307",
+   "prosp_no": "20260909000317",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909000307",
+   "underwriters": [
+    "대신증권"
+   ],
+   "subStart": "2026-09-10",
+   "subEnd": "2026-09-11",
+   "bandLow": 13800.0,
+   "bandHigh": 15800.0,
+   "offerPrice": 10000.0,
+   "band": "하단미만",
+   "lockup": 8.98,
+   "float": 28.61,
+   "instComp": 219.56,
+   "refund": "2026-09-15"
+  },
+  {
+   "id": "02029258",
+   "name": "한국제17호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20260909000276",
+   "prosp_no": "20260909000285",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909000276",
+   "underwriters": [
+    "한국투자증권"
+   ],
+   "subStart": "2026-09-10",
+   "subEnd": "2026-09-11",
+   "offerPrice": 2000.0,
+   "lockup": 0.0,
+   "refund": "2026-09-15"
+  },
+  {
+   "id": "02032155",
+   "name": "KB제34호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20260908000181",
+   "prosp_no": "20260908000183",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908000181",
+   "underwriters": [
+    "케이비증권"
+   ],
+   "subStart": "2026-09-10",
+   "subEnd": "2026-09-11",
+   "offerPrice": 2000.0,
+   "refund": "2026-09-15"
+  },
+  {
+   "id": "01867688",
+   "name": "와이즈플래닛컴퍼니",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260911000209",
+   "prosp_no": "20260911000214",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260911000209",
+   "underwriters": [
+    "대신증권"
+   ],
+   "subStart": "2026-09-14",
+   "subEnd": "2026-09-15",
+   "bandLow": 10000.0,
+   "bandHigh": 12000.0,
+   "offerPrice": 12000.0,
+   "band": "상단",
+   "lockup": 3.65,
+   "float": 21.08,
+   "instComp": 1248.47,
+   "refund": "2026-09-17"
+  },
+  {
+   "id": "01722066",
+   "name": "빅웨이브로보틱스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260914000379",
+   "prosp_no": "20260914000385",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914000379",
+   "underwriters": [
+    "유진증권",
+    "미래에셋증권"
+   ],
+   "subStart": "2026-09-15",
+   "subEnd": "2026-09-16",
+   "bandLow": 15000.0,
+   "bandHigh": 18000.0,
+   "offerPrice": 18000.0,
+   "band": "상단",
+   "lockup": 18.14,
+   "float": 26.76,
+   "refund": "2026-09-18"
+  },
+  {
+   "id": "01564514",
+   "name": "글로벌테크놀로지",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260915000237",
+   "prosp_no": "20260915000241",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260915000237",
+   "underwriters": [
+    "한국투자증권"
+   ],
+   "subStart": "2026-09-16",
+   "subEnd": "2026-09-17",
+   "bandLow": 13000.0,
+   "bandHigh": 15000.0,
+   "offerPrice": 10000.0,
+   "band": "하단미만",
+   "lockup": 0.27,
+   "float": 22.19,
+   "instComp": 123.19,
+   "refund": "2026-09-21"
+  },
+  {
+   "id": "00960623",
+   "name": "덕산넵코어스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260915000085",
+   "prosp_no": "20260915000084",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260915000085",
+   "underwriters": [
+    "대신증권"
+   ],
+   "subStart": "2026-09-16",
+   "subEnd": "2026-09-17",
+   "bandLow": 12400.0,
+   "bandHigh": 14600.0,
+   "offerPrice": 14600.0,
+   "band": "상단",
+   "lockup": 4.05,
+   "instComp": 868.64,
+   "refund": "2026-09-21"
+  },
+  {
+   "id": "01801026",
+   "name": "브릴스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260916000234",
+   "prosp_no": "20260916000240",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260916000234",
+   "underwriters": [
+    "아이비케이투자증권"
+   ],
+   "subStart": "2026-09-17",
+   "subEnd": "2026-09-18",
+   "bandLow": 16500.0,
+   "bandHigh": 19500.0,
+   "offerPrice": 19500.0,
+   "band": "상단",
+   "lockup": 21.75,
+   "instComp": 1187.74,
+   "refund": "2026-09-22"
+  },
+  {
+   "id": "01028933",
+   "name": "멜콘",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20260929000191",
+   "prosp_no": "20260929000194",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260929000191",
+   "underwriters": [
+    "대신증권"
+   ],
+   "subStart": "2026-10-01",
+   "subEnd": "2026-10-02",
+   "bandLow": 10700.0,
+   "bandHigh": 12300.0,
+   "offerPrice": 12300.0,
+   "band": "상단",
+   "lockup": 36.07,
+   "float": 34.5,
+   "instComp": 1136.84,
+   "refund": "2026-10-07"
+  },
+  {
+   "id": "01158632",
+   "name": "진코스텍",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261001000586",
+   "prosp_no": "20261001000594",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000586",
+   "underwriters": [
+    "하나증권"
+   ],
+   "subStart": "2026-10-02",
+   "subEnd": "2026-10-06",
+   "bandLow": 19500.0,
+   "bandHigh": 23500.0,
+   "offerPrice": 23500.0,
+   "band": "상단",
+   "float": 58.44,
+   "refund": "2026-10-08"
+  },
+  {
+   "id": "01754737",
+   "name": "엘리스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261006000447",
+   "prosp_no": "20261006000451",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261006000447",
+   "underwriters": [
+    "미래에셋증권",
+    "삼성증권"
+   ],
+   "subStart": "2026-10-07",
+   "subEnd": "2026-10-08",
+   "bandLow": 70400.0,
+   "bandHigh": 90500.0,
+   "offerPrice": 90500.0,
+   "band": "상단",
+   "float": 20.77,
+   "instComp": 388.84,
+   "refund": "2026-10-13"
+  },
+  {
+   "id": "01749559",
+   "name": "엠에스바이오",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261007000327",
+   "prosp_no": "20261007000328",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000327",
+   "underwriters": [
+    "케이비증권"
+   ],
+   "subStart": "2026-10-12",
+   "subEnd": "2026-10-13",
+   "bandLow": 6800.0,
+   "bandHigh": 7800.0,
+   "offerPrice": 7800.0,
+   "band": "상단",
+   "lockup": 30.62,
+   "refund": "2026-10-15"
+  },
+  {
+   "id": "00534729",
+   "name": "디티에스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261012000308",
+   "prosp_no": "20261012000323",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012000308",
+   "underwriters": [
+    "대신증권",
+    "유진증권"
+   ],
+   "subStart": "2026-10-13",
+   "subEnd": "2026-10-14",
+   "bandLow": 17000.0,
+   "bandHigh": 18500.0,
+   "offerPrice": 18500.0,
+   "band": "상단",
+   "lockup": 13.31,
+   "instComp": 983.98,
+   "refund": "2026-10-16"
+  },
+  {
+   "id": "02032951",
+   "name": "에스케이증권제14호기업인수목적",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20261014000196",
+   "prosp_no": "20261014000202",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014000196",
+   "underwriters": [
+    "SK증권"
+   ],
+   "subStart": "2026-10-15",
+   "subEnd": "2026-10-16",
+   "offerPrice": 2000.0,
+   "refund": "2026-10-20"
+  },
+  {
+   "id": "01540903",
+   "name": "크리에이츠",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261019000283",
+   "prosp_no": "20261019000286",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000283",
+   "underwriters": [
+    "삼성증권"
+   ],
+   "subStart": "2026-10-20",
+   "subEnd": "2026-10-21",
+   "bandLow": 15000.0,
+   "bandHigh": 18000.0,
+   "offerPrice": 15000.0,
+   "band": "하단",
+   "float": 39.43,
+   "refund": "2026-10-23"
+  },
+  {
+   "id": "01965157",
+   "name": "한화플러스제6호스팩",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20261019000182",
+   "prosp_no": "20261019000187",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000182",
+   "underwriters": [
+    "한화투자증권"
+   ],
+   "subStart": "2026-10-20",
+   "subEnd": "2026-10-21",
+   "offerPrice": 2000.0,
+   "lockup": 0.0,
+   "refund": "2026-10-23"
+  },
+  {
+   "id": "01543043",
+   "name": "티앤이코리아",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261016000158",
+   "prosp_no": "20261016000162",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000158",
+   "underwriters": [
+    "신한투자증권"
+   ],
+   "subStart": "2026-10-20",
+   "subEnd": "2026-10-21",
+   "bandLow": 12600.0,
+   "bandHigh": 15300.0,
+   "offerPrice": 15300.0,
+   "band": "상단",
+   "lockup": 29.52,
+   "float": 31.29,
+   "instComp": 1041.02,
+   "refund": "2026-10-23"
+  },
+  {
+   "id": "01649408",
+   "name": "인텔리빅스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261020000360",
+   "prosp_no": "20261020000365",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000360",
+   "underwriters": [
+    "미래에셋증권"
+   ],
+   "subStart": "2026-10-21",
+   "subEnd": "2026-10-22",
+   "bandLow": 7600.0,
+   "bandHigh": 9000.0,
+   "offerPrice": 9000.0,
+   "band": "상단",
+   "float": 23.95,
+   "instComp": 1234.3,
+   "refund": "2026-10-26"
+  },
+  {
+   "id": "01378005",
+   "name": "이에스티",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261021000363",
+   "prosp_no": "20261021000370",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000363",
+   "underwriters": [
+    "대신증권"
+   ],
+   "subStart": "2026-10-22",
+   "subEnd": "2026-10-23",
+   "bandLow": 10600.0,
+   "bandHigh": 12400.0,
+   "offerPrice": 12400.0,
+   "band": "상단",
+   "lockup": 0.24,
+   "float": 37.6,
+   "instComp": 630.1,
+   "refund": "2026-10-27"
+  },
+  {
+   "id": "01956751",
+   "name": "래블업",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261021000334",
+   "prosp_no": "20261021000341",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000334",
+   "underwriters": [
+    "NH투자증권"
+   ],
+   "subStart": "2026-10-22",
+   "subEnd": "2026-10-23",
+   "bandLow": 19000.0,
+   "bandHigh": 22000.0,
+   "offerPrice": 19000.0,
+   "band": "하단",
+   "float": 35.51,
+   "refund": "2026-10-27"
+  },
+  {
+   "id": "00579342",
+   "name": "영광",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261021000239",
+   "prosp_no": "20261021000246",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000239",
+   "underwriters": [
+    "한국투자증권"
+   ],
+   "subStart": "2026-10-22",
+   "subEnd": "2026-10-23",
+   "bandLow": 14000.0,
+   "bandHigh": 17000.0,
+   "offerPrice": 17000.0,
+   "band": "상단",
+   "lockup": 0.87,
+   "float": 31.7,
+   "instComp": 1000.07,
+   "refund": "2026-10-27"
+  },
+  {
+   "id": "02036869",
+   "name": "아이엠스팩1호",
+   "isSpac": true,
+   "isReit": false,
+   "rcept_no": "20261022000373",
+   "prosp_no": "20261022000376",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022000373",
+   "underwriters": [
+    "아이엠증권"
+   ],
+   "subStart": "2026-10-26",
+   "subEnd": "2026-10-27",
+   "offerPrice": 2000.0,
+   "lockup": 0.0,
+   "refund": "2026-10-29"
+  },
+  {
+   "id": "01835829",
+   "name": "바로팜",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261030000396",
+   "prosp_no": "20261030000406",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000396",
+   "underwriters": [
+    "미래에셋증권"
+   ],
+   "subStart": "2026-11-02",
+   "subEnd": "2026-11-03",
+   "bandLow": 16400.0,
+   "bandHigh": 20200.0,
+   "offerPrice": 16400.0,
+   "band": "하단",
+   "refund": "2026-11-05"
+  },
+  {
+   "id": "00784184",
+   "name": "동원파츠",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261030000113",
+   "prosp_no": "20261030000114",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113",
+   "underwriters": [
+    "삼성증권"
+   ],
+   "subStart": "2026-11-02",
+   "subEnd": "2026-11-03",
+   "bandLow": 23000.0,
+   "bandHigh": 26500.0,
+   "offerPrice": 26500.0,
+   "band": "상단",
+   "float": 29.49,
+   "refund": "2026-11-05"
+  },
+  {
    "id": "01863318",
    "name": "넥스아이",
    "isSpac": false,
@@ -44,6 +2361,27 @@
    "instComp": 1163.35,
    "listDate": "2023-06-26",
    "refund": "2026-11-09"
+  },
+  {
+   "id": "01658035",
+   "name": "옵토닉스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261029000504",
+   "prosp_no": "20261029000524",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000504",
+   "underwriters": [
+    "한국투자증권"
+   ],
+   "subStart": "2026-11-05",
+   "subEnd": "2026-11-06",
+   "bandLow": 10000.0,
+   "bandHigh": 12000.0,
+   "offerPrice": 12000.0,
+   "band": "상단",
+   "lockup": 5.62,
+   "instComp": 1201.81,
+   "refund": "2026-11-10"
   },
   {
    "id": "01797635",
@@ -240,6 +2578,24 @@
    "bandHigh": 12200.0,
    "float": 29.07,
    "offerPrice": 9700.0,
+   "refund": "2026-11-27"
+  },
+  {
+   "id": "01880139",
+   "name": "케이엠에프",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261027000388",
+   "prosp_no": "20261028000157",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027000388",
+   "underwriters": [
+    "아이비케이투자증권"
+   ],
+   "subStart": "2026-11-24",
+   "subEnd": "2026-11-25",
+   "bandLow": 15000.0,
+   "bandHigh": 17800.0,
+   "offerPrice": 15000.0,
    "refund": "2026-11-27"
   },
   {
@@ -562,6 +2918,19 @@
    "subEnd": "2027-01-12",
    "offerPrice": 2000.0,
    "refund": "2027-01-14"
+  },
+  {
+   "id": "02038432",
+   "name": "SimwonAmericaCorp.",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261012000149",
+   "prosp_no": null,
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012000149",
+   "underwriters": [],
+   "subStart": null,
+   "subEnd": null,
+   "offerPrice": 26784.0
   }
  ]
 }
