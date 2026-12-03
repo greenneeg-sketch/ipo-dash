@@ -61,6 +61,8 @@ def test_collect_flow(monkeypatch, tmp_path):
                  "rcept_no": "20261126000003", "rcept_dt": "20261126", "report_nm": "일괄신고추가서류(파생결합증권)"},
             ]}
         if path == "estkRs.json":
+            if p["corp_code"] == "002":
+                return {"status": "000", "group": [{"title": "증권의종류", "list": [{"slmthn": "주주배정후실권주일반공모"}]}]}
             return {"status": "000", "group": [
                 {"title": "일반사항", "list": [{"sbd": "2026년 12월 08일 ~ 2026년 12월 09일", "pymd": "2026년 12월 11일"}]},
                 {"title": "증권의종류", "list": [{"slprc": "23,000", "slmthn": "일반공모", "stkcnt": "1,000,000"}]},
@@ -169,7 +171,6 @@ def test_is_ipo_filing():
     assert cd.is_ipo_filing({"report_nm": "[발행조건확정]증권신고서(지분증권)", "corp_cls": "E"})
     assert not cd.is_ipo_filing({"report_nm": "일괄신고추가서류(파생결합증권-주가연계증권)", "corp_cls": "E"})
     assert not cd.is_ipo_filing({"report_nm": "소액공모공시서류(지분증권)", "corp_cls": "E"})
-    assert not cd.is_ipo_filing({"report_nm": "증권신고서(지분증권)", "corp_cls": "K", "stock_code": "123456"})
 
 
 def test_history_uses_first_trading_day_when_listdate_missing(monkeypatch, tmp_path):
@@ -190,3 +191,28 @@ def test_history_uses_first_trading_day_when_listdate_missing(monkeypatch, tmp_p
     assert uh.update(lambda cid: "123456", ipos=ipos) == 1
     h = json.load(open(tmp_path / "history.json", encoding="utf-8"))["items"][0]
     assert h["listDate"] == "2026-11-10" and h["openReturn"] == 50.0
+
+
+def test_real_float_table_other_title():
+    from parse_doc import parse_float_ratio
+    assert parse_float_ratio(FX["float_table_v2"]) == 45.75
+
+
+def test_price_not_taken_from_unrelated_sentence():
+    from parse_doc import parse_offer_price
+    assert parse_offer_price(FX["price_trap"]) is None
+    assert parse_offer_price("1주당 확정공모가액을 16,500원으로 결정하였습니다") == 16500
+
+
+def test_filing_filter_keeps_listed_ipos_and_prospectus():
+    # 이미 상장한 회사(현재 코스닥)도 과거 공모 신고서는 남겨야 함
+    assert cd.is_ipo_filing({"report_nm": "증권신고서(지분증권)", "corp_cls": "K", "stock_code": "123456"})
+    assert cd.is_ipo_filing({"report_nm": "투자설명서", "corp_cls": "K"})
+    assert not cd.is_ipo_filing({"report_nm": "투자설명서(일괄신고)", "corp_cls": "E"})
+
+
+def test_new_listing_check():
+    assert cd.is_new_listing("일반공모", "")
+    assert not cd.is_new_listing("주주배정후실권주일반공모", "")
+    assert cd.is_new_listing(None, "상장을 위한 공모여부 인수 예 코스닥시장 신규상장 인수(주선)인")
+    assert not cd.is_new_listing(None, "추가상장 예정")

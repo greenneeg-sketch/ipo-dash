@@ -44,8 +44,9 @@ def parse_band(text):
 
 def parse_offer_price(text):
     m = _first([
-        r"확정\s*공모\s*가(?:액)?[^0-9]{0,30}" + NUM + r"\s*원",
-        r"공모\s*가액\s*(?:은|을)?\s*(?:금|1주당)?\s*" + NUM + r"\s*원\s*으?로\s*(?:확정|결정)",
+        # '확정공모가액인 16,500원', '확정공모가액을 16,500원으로 결정' — 사이에 다른 말이 끼면 안 됨
+        r"확정\s*공모\s*가(?:액)?\s*(?:은|을|인|는|:)?\s*(?:1\s*주당|주당|금)?\s*" + NUM + r"\s*원",
+        r"공모\s*가액\s*(?:은|을)?\s*(?:금|1\s*주당)?\s*" + NUM + r"\s*원\s*으?로\s*(?:확정|결정)",
     ], text)
     return _num(m.group(1)) if m else None
 
@@ -99,15 +100,16 @@ def parse_lockup(text):
 
 def parse_float_ratio(text):
     """[상장 이후 유통가능물량] 표의 합계 줄: 공모전·공모후·매각제한·유통가능 순서의 4번째 지분율"""
-    starts = [m.start() for m in re.finditer(r"\[\s*상장\s*이후\s*유통가능\s*물량\s*\]", text)]
+    # 표 제목이 회사마다 다름: [상장 이후 유통가능물량], [상장 후 유통제한 및 유통가능주식수 현황] 등
+    starts = [m.start() for m in re.finditer(r"\[[^\]]{0,40}유통\s*가능[^\]]{0,40}\]", text)]
     if not starts:
         return None
-    seg = text[starts[-1]:starts[-1] + 15000]
-    m = re.search(r"합\s*계(?:\s+[\d,]+\s+[\d.]+%){3}\s+[\d,]+\s+([\d.]+)%", seg)
-    if m:
-        v = _num(m.group(1))
-        if v is not None and 0 < v <= 100:
-            return v
+    for st in reversed(starts):  # 정정 후 표가 뒤에 오므로 뒤에서부터, 합계 줄이 있는 표를 찾는다
+        m = re.search(r"합\s*계(?:\s+[\d,]+\s+[\d.]+%){3}\s+[\d,]+\s+([\d.]+)%", text[st:st + 15000])
+        if m:
+            v = _num(m.group(1))
+            if v is not None and 0 < v <= 100:
+                return v
     return None
 
 def parse_inst_comp(text):
