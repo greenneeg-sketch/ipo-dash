@@ -6,6 +6,13 @@ on:
       rcepts:
         description: 접수번호(쉼표 구분)
         required: false
+      corps:
+        description: 회사 이름(쉼표 구분)
+        required: false
+      days:
+        description: 조회 일수
+        required: false
+        default: "120"
 permissions:
   contents: write
 jobs:
