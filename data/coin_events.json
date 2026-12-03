@@ -1,1 +1,59 @@
-{"items": [], "status": {}}
+{
+ "updated": "2026-12-04 02:59",
+ "status": {
+  "업비트": {
+   "ok": false,
+   "error": "403 Client Error: Forbidden for url: https://api-manager.upbit.com/api/v1/announcements?os=web&page=1&per_page=40&category=all"
+  },
+  "빗썸": {
+   "ok": false,
+   "error": "403 Client Error: Forbidden for url: https://m-feed.bithumb.com/notice"
+  },
+  "코인원": {
+   "ok": true,
+   "count": 24
+  }
+ },
+ "items": [
+  {
+   "id": "coinone-5942",
+   "title": "이벤트 [API 거래 포함!] 데일리 거래왕 랭킹전4(총 상금 72,100 USDT) 2026-11-13",
+   "date": "",
+   "url": "https://coinone.co.kr/info/notice/5942",
+   "exchange": "코인원",
+   "urgent": false,
+   "rewardWon": null,
+   "found": "2026-12-04 02:59"
+  },
+  {
+   "id": "coinone-5702",
+   "title": "수수료 이벤트 [코인원] 거래도, 빌리기도 수수료 완전 무료! 2026-08-26",
+   "date": "",
+   "url": "https://coinone.co.kr/info/notice/5702",
+   "exchange": "코인원",
+   "urgent": false,
+   "rewardWon": null,
+   "found": "2026-12-04 02:59"
+  },
+  {
+   "id": "coinone-5677",
+   "title": "수수료 이벤트 지금 코인원에서 API로 거래하면 수수료가 완전 무료! 2026-08-21",
+   "date": "",
+   "url": "https://coinone.co.kr/info/notice/5677",
+   "exchange": "코인원",
+   "urgent": false,
+   "rewardWon": null,
+   "found": "2026-12-04 02:59"
+  },
+  {
+   "id": "coinone-6024",
+   "title": "이벤트 [12월 1주 목요 코인 페스타] APEPE 5천 원 이상 거래하면 100% 혜택 드려요! 2026-12-03",
+   "date": "",
+   "url": "https://coinone.co.kr/info/notice/6024",
+   "exchange": "코인원",
+   "urgent": false,
+   "rewardWon": null,
+   "found": "2026-12-04 02:59"
+  }
+ ]
+}
