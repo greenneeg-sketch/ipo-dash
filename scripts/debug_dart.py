@@ -22,6 +22,12 @@ def dump(name, obj):
             json.dump(obj, f, ensure_ascii=False, indent=1)
 
 
+# 0) 접수번호를 주면 본문 전체만 저장하고 끝 (빠른 진단)
+if os.environ.get("DEBUG_RCEPTS"):
+    for r in os.environ["DEBUG_RCEPTS"].split(","):
+        dump(f"full_{r}.txt", document_text(r))
+    raise SystemExit(0)
+
 # 1) 최근 60일 신고서 제목 분포
 fl = list_filings(60)
 dump("list_sample.json", fl[:15])

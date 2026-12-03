@@ -1,6 +1,11 @@
 name: debug
 # 진단용: DART 원본 응답 일부를 debug/ 에 저장
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      rcepts:
+        description: 접수번호(쉼표 구분)
+        required: false
 permissions:
   contents: write
 jobs:
@@ -13,6 +18,7 @@ jobs:
       - run: pip install -r requirements.txt
       - env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          DEBUG_RCEPTS: ${{ inputs.rcepts }}
         run: python scripts/debug_dart.py
       - run: |
           git config user.name "ipo-bot"
