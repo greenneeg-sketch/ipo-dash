@@ -1,3 +1,94 @@
 {
- "items": []
+ "items": [
+  {
+   "id": "01863318",
+   "name": "넥스아이",
+   "listDate": "2026-11-12",
+   "isSpac": false,
+   "lockup": 0.06,
+   "float": 36.97,
+   "instComp": 66.58,
+   "band": "하단미만",
+   "offerPrice": 8000.0,
+   "open": 7620.0,
+   "high": 7900.0,
+   "openReturn": -4.75,
+   "highReturn": -1.25
+  },
+  {
+   "id": "01797635",
+   "name": "에이엘로봇",
+   "listDate": "2026-11-18",
+   "isSpac": false,
+   "lockup": 1.13,
+   "float": null,
+   "instComp": 871.74,
+   "band": "상단",
+   "offerPrice": 17600.0,
+   "open": 15100.0,
+   "high": 18690.0,
+   "openReturn": -14.2,
+   "highReturn": 6.19
+  },
+  {
+   "id": "01025617",
+   "name": "하나에어로",
+   "listDate": "2026-11-20",
+   "isSpac": false,
+   "lockup": null,
+   "float": null,
+   "instComp": 1051.38,
+   "band": "상단",
+   "offerPrice": 5700.0,
+   "open": 10130.0,
+   "high": 11300.0,
+   "openReturn": 77.72,
+   "highReturn": 98.25
+  },
+  {
+   "id": "01705740",
+   "name": "엠비디",
+   "listDate": "2026-11-24",
+   "isSpac": false,
+   "lockup": null,
+   "float": 34.01,
+   "instComp": null,
+   "band": "하단미만",
+   "offerPrice": 7000.0,
+   "open": 5930.0,
+   "high": 6700.0,
+   "openReturn": -15.29,
+   "highReturn": -4.29
+  },
+  {
+   "id": "01705573",
+   "name": "유캐스트",
+   "listDate": "2026-11-30",
+   "isSpac": false,
+   "lockup": null,
+   "float": null,
+   "instComp": null,
+   "band": "하단",
+   "offerPrice": 19000.0,
+   "open": 14050.0,
+   "high": 17500.0,
+   "openReturn": -26.05,
+   "highReturn": -7.89
+  },
+  {
+   "id": "02041694",
+   "name": "신영스팩12호",
+   "listDate": "2026-12-03",
+   "isSpac": true,
+   "lockup": 0.16,
+   "float": null,
+   "instComp": null,
+   "band": null,
+   "offerPrice": 2000.0,
+   "open": 2400.0,
+   "high": 2705.0,
+   "openReturn": 20.0,
+   "highReturn": 35.25
+  }
+ ]
 }
