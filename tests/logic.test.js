@@ -66,3 +66,10 @@ test('코인 공지 분류', () => {
   assert.ok(!L.classifyCoin('[점검] 서버 점검 안내').isEvent);
   assert.ok(L.classifyCoin('[퀴즈] 선착순 퀴즈 이벤트').urgent);
 });
+
+test('수요예측 전(확약·경쟁률 둘 다 없음)이면 판정 보류', () => {
+  const hist = [{ lockup: 10, float: 30, instComp: 500 }, { lockup: 20, float: 20, instComp: 900 }];
+  const r = L.scoreIpo({ float: 15, band: '상단' }, hist);
+  assert.strictEqual(r.grade, '수요예측 전');
+  assert.ok(r.score !== null, '참고 점수는 남김');
+});

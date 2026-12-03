@@ -75,7 +75,11 @@
     let note = '';
     if (typeof ipo.lockup === 'number' && ipo.lockup < 2) { grade = '패스'; note = '확약 2% 미만'; }
     if (typeof ipo.float === 'number' && ipo.float > 50) { grade = '패스'; note = '유통가능비율 50% 초과'; }
-    if (missing.length >= 2 && grade !== '패스') note = (note ? note + ' · ' : '') + '수치 일부 없음, 참고만';
+    // 확약·기관경쟁률은 수요예측이 끝나야 나온다. 둘 다 없으면 판정을 미룬다
+    if (!('lockup' in parts) && !('instComp' in parts) && grade !== '패스') {
+      grade = '수요예측 전';
+      note = (note ? note + ' · ' : '') + '수요예측 결과가 나오면 다시 판정해요. 점수는 유통·밴드만 본 참고값';
+    } else if (missing.length >= 2 && grade !== '패스') note = (note ? note + ' · ' : '') + '수치 일부 없음, 참고만';
     return { score, grade, parts, missing, note };
   }
 
