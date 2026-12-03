@@ -28,14 +28,14 @@ if os.environ.get("DEBUG_RCEPTS"):
         dump(f"full_{r}.txt", document_text(r))
     raise SystemExit(0)
 
-# 1) 최근 60일 신고서 제목 분포
-fl = list_filings(60)
+# 1) 최근 신고서 제목 분포
+fl = list_filings(int(os.environ.get("DEBUG_DAYS", "60")))
 dump("list_sample.json", fl[:15])
 dump("report_names.json", Counter(re.sub(r"\[.*?\]", "", f["report_nm"]).strip() for f in fl).most_common())
 
 # 2) 실제 공모주 3곳: 증권신고서 주요정보 원본 + 본문 키워드 주변
-targets = os.environ.get("DEBUG_CORPS", "이노보테라퓨틱스,엔키화이트햇,포겟").split(",")
-fl_long = list_filings(500)
+targets = (os.environ.get("DEBUG_CORPS") or "이노보테라퓨틱스,엔키화이트햇").split(",")
+fl_long = list_filings(int(os.environ.get("DEBUG_DAYS", "500")))
 for name in targets:
     fs = sorted([f for f in fl_long if f["corp_name"] == name and "지분증권" in f["report_nm"]], key=lambda f: f["rcept_no"])
     if not fs:
@@ -51,6 +51,8 @@ for name in targets:
                                              end_de=(dd + timedelta(days=3)).strftime("%Y%m%d")))
     except Exception as e:
         dump(f"{name}_estkRs.json", {"error": str(e)})
+    for g in fs[-2:]:
+        dump(f"{name}_full_{g['rcept_no']}.txt", g["report_nm"] + "\n" + document_text(g["rcept_no"]))
     text = document_text(last["rcept_no"])
     parts = [f"총 {len(text)}자\n"]
     for k in KEYS:

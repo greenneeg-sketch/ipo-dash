@@ -19,6 +19,8 @@ jobs:
       - env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           DEBUG_RCEPTS: ${{ inputs.rcepts }}
+          DEBUG_CORPS: ${{ inputs.corps }}
+          DEBUG_DAYS: ${{ inputs.days }}
         run: python scripts/debug_dart.py
       - run: |
           git config user.name "ipo-bot"
