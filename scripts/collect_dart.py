@@ -142,7 +142,10 @@ def stock_code_of(corp_code):
         return None
 
 
-def collect(days=75, keep_old=False, prev_file="ipos.json"):
+def collect(days=75, keep_old=False, prev_file="ipos.json", budget_sec=None):
+    import time
+    t0 = time.time()
+    pending = 0
     if not KEY:
         raise RuntimeError("DART_API_KEY 환경변수가 없습니다")
     hol = kr_holidays([today_kst().year, today_kst().year + 1])
@@ -169,7 +172,13 @@ def collect(days=75, keep_old=False, prev_file="ipos.json"):
             continue  # 상장사 유상증자(주주배정·제3자배정 등) 제외
         p = prev.get(corp_code, {})
         parsed = {}
-        if p.get("rcept_no") != f["rcept_no"]:  # 새 신고서일 때만 본문 다시 읽기
+        need_docs = p.get("rcept_no") != f["rcept_no"] or (prosp and p.get("prosp_no") != prosp[-1]["rcept_no"])
+        if need_docs and budget_sec and time.time() - t0 > budget_sec:
+            pending += 1  # 시간 초과: 다음 실행에서 이어서
+            if p:
+                items.append(p)
+            continue
+        if need_docs:  # 새 신고서·투자설명서가 있을 때만 본문 다시 읽기
             # '발행조건확정' 정정본엔 수요예측 결과만 있어서, 바로 앞 전체 신고서도 읽어 빈 값을 채운다
             # 최종 투자설명서(수요예측 결과 포함) → 최신 신고서 → 직전 전체 신고서 순서로 값을 채운다
             full = [g for g in fs[:-1] if "발행조건확정" not in g["report_nm"]][-1:]
@@ -189,6 +198,8 @@ def collect(days=75, keep_old=False, prev_file="ipos.json"):
                 for k, v in got.items():
                     if v is not None and parsed.get(k) is None:
                         parsed[k] = v
+                if all(parsed.get(k) is not None for k in ("offerPrice", "lockup", "float", "instComp", "bandHigh")):
+                    break  # 필요한 값이 다 모이면 나머지 문서는 안 읽는다
         if parsed.get("notIpo"):
             continue
         sub_start, sub_end = parse_period(info.get("subPeriod") or parsed.get("subPeriod"))
@@ -199,6 +210,7 @@ def collect(days=75, keep_old=False, prev_file="ipos.json"):
             "isSpac": bool(re.search(r"스팩|기업인수목적", name)),
             "isReit": "위탁관리부동산투자회사" in name or "리츠" in name,
             "rcept_no": f["rcept_no"],
+            "prosp_no": prosp[-1]["rcept_no"] if prosp else None,
             "dartUrl": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={f['rcept_no']}",
             "underwriters": info.get("underwriters") or parsed.get("underwriters") or p.get("underwriters") or [],
             "subStart": sub_start or p.get("subStart"),
@@ -221,6 +233,9 @@ def collect(days=75, keep_old=False, prev_file="ipos.json"):
     if not keep_old:
         items = [i for i in items if (i.get("subEnd") or "9999") >= cutoff]
     items.sort(key=lambda i: i.get("subStart") or "9999")
+    if pending:
+        print(f"시간 제한으로 {pending}개 회사는 다음 실행에서 이어서 처리")
+    collect.pending = pending
     return items
 
 

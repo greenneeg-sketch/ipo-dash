@@ -51,6 +51,10 @@ def update(stock_code_of, ipos=None):
 
     for i in ipos:
         if i["id"] in done:
+            h = next(x for x in hist["items"] if x["id"] == i["id"])
+            for k in ("lockup", "float", "instComp", "band"):  # 나중에 읽힌 수치는 채워 넣기
+                if h.get(k) is None and i.get(k) is not None:
+                    h[k] = i[k]
             why("이미 있음")
             continue
         if i.get("listDate") and i["listDate"] > today:

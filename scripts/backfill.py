@@ -14,9 +14,9 @@ START = date(2025, 7, 1)
 if __name__ == "__main__":
     days = (today_kst() - START).days
     # 본문 파싱 결과를 저장해 두면 다시 돌릴 때 빠르다
-    old = collect(days=days, keep_old=True, prev_file="backfill_ipos.json")
+    old = collect(days=days, keep_old=True, prev_file="backfill_ipos.json", budget_sec=45 * 60)
     save("backfill_ipos.json", {"items": old})
-    print(f"과거 공모주 {len(old)}건 수집")
+    print(f"과거 공모주 {len(old)}건 수집" + (f", 남은 회사 {collect.pending}개 → backfill을 한 번 더 실행" if collect.pending else ", 전부 완료"))
     keys = ["subStart", "listDate", "offerPrice", "band", "lockup", "float", "instComp", "minShares"]
     print("값이 채워진 건수:", {k: sum(1 for i in old if i.get(k) not in (None, "")) for k in keys})
     for i in old[:3]:
