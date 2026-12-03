@@ -13,8 +13,14 @@ START = date(2025, 7, 1)
 
 if __name__ == "__main__":
     days = (today_kst() - START).days
-    old = collect(days=days, keep_old=True)
+    # 본문 파싱 결과를 저장해 두면 다시 돌릴 때 빠르다
+    old = collect(days=days, keep_old=True, prev_file="backfill_ipos.json")
+    save("backfill_ipos.json", {"items": old})
     print(f"과거 공모주 {len(old)}건 수집")
+    keys = ["subStart", "listDate", "offerPrice", "band", "lockup", "float", "instComp", "minShares"]
+    print("값이 채워진 건수:", {k: sum(1 for i in old if i.get(k) not in (None, "")) for k in keys})
+    for i in old[:3]:
+        print("예시:", {k: i.get(k) for k in ["name", "rcept_no", "subStart", "listDate", "offerPrice", "lockup", "float", "instComp"]})
     print(f"상장 결과 {update(stock_code_of, ipos=old)}건 추가")
     res = calibrate(load("history.json", {"items": []})["items"])
     save("weights.json", res)

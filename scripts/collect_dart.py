@@ -128,7 +128,7 @@ def stock_code_of(corp_code):
         return None
 
 
-def collect(days=75, keep_old=False):
+def collect(days=75, keep_old=False, prev_file="ipos.json"):
     if not KEY:
         raise RuntimeError("DART_API_KEY 환경변수가 없습니다")
     hol = kr_holidays([today_kst().year, today_kst().year + 1])
@@ -142,7 +142,7 @@ def collect(days=75, keep_old=False):
         if not cur or f["rcept_no"] > cur["rcept_no"]:
             latest[f["corp_code"]] = f
 
-    prev = {x["id"]: x for x in load("ipos.json", {}).get("items", [])}
+    prev = {x["id"]: x for x in load(prev_file, {}).get("items", [])}
     items = []
     for corp_code, f in latest.items():
         name = f["corp_name"]

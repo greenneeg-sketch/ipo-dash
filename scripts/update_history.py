@@ -31,14 +31,35 @@ def update(stock_code_of, ipos=None):
     done = {h["id"] for h in hist["items"]}
     today = today_kst().isoformat()
     added = 0
+    skip = {}
+
+    def why(k):
+        skip[k] = skip.get(k, 0) + 1
+
     for i in ipos:
-        if i["id"] in done or not i.get("listDate") or i["listDate"] > today or not i.get("offerPrice"):
+        if i["id"] in done:
+            why("이미 있음")
+            continue
+        if not i.get("listDate"):
+            why("상장일 없음")
+            continue
+        if i["listDate"] > today:
+            why("아직 상장 전")
+            continue
+        if not i.get("offerPrice"):
+            why("공모가 없음")
             continue
         code = i.get("stockCode") or stock_code_of(i["id"])
         if not code:
+            why("종목코드 없음")
             continue
-        bar = daily_bar(code, i["listDate"])
+        try:
+            bar = daily_bar(code, i["listDate"])
+        except Exception as e:
+            why(f"시세 오류 {type(e).__name__}")
+            continue
         if not bar:
+            why("상장일 시세 없음")
             continue
         p = i["offerPrice"]
         hist["items"].append({
@@ -49,6 +70,7 @@ def update(stock_code_of, ipos=None):
             "highReturn": round((bar["high"] / p - 1) * 100, 2),
         })
         added += 1
+    print("상장 결과 건너뛴 이유:", skip)
     hist["items"].sort(key=lambda h: h["listDate"])
     save("history.json", hist)
     return added
