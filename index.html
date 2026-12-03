@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>짜치는 대시보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  증권사 청약 전표처럼 차분하고 정확하게. 장식은 도장 하나뿐
+   IDEA   청약 접수증 + 인감 도장. 판정은 빨간 인주 도장으로 찍힌다
+   PICTURE 앞으로 2주간 '묶이는 돈' 막대 — 가용 자금 선을 넘는 날이 바로 보인다
+   COLOUR 한국 시세 관례: 참여=상승 빨강, 패스=하락 파랑. 전표지 연녹회색 바탕
+   TYPE   IBM Plex Sans KR 한 가족, 숫자는 고정폭 숫자 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef2ed,#0f141a);--paper:light-dark(#ffffff,#171e27);--ink:light-dark(#17202b,#e8ecf1);
+  --sub:light-dark(#566170,#a3adba);--line:light-dark(#d5ddd3,#2a3440);--soft:light-dark(#f4f7f3,#1d2631);
+  --up:light-dark(#cf1f2b,#ff6b6f);--up-soft:light-dark(#fdeaea,#3a1d21);
+  --down:light-dark(#1d5bcc,#79a8ff);--down-soft:light-dark(#e6eefc,#1a2740);
+  --mid:light-dark(#7d6418,#e2c06a);--mid-soft:light-dark(#f6efd9,#2f2a17);
+  --focus:light-dark(#1d5bcc,#79a8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;
+  font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+button,a,select,input{touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--paper);padding:8px 12px;z-index:100}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<style>
+.top{padding-top:20px;padding-bottom:4px}
+.today{font-size:14px;color:var(--sub);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.today .dot{width:8px;height:8px;border-radius:50%;background:var(--up)}
+.todo{font-size:24px;line-height:1.3;font-weight:700;margin:6px 0 0;letter-spacing:-.02em;text-wrap:balance}
+.todo small{display:block;font-size:15px;font-weight:500;color:var(--sub);margin-top:6px;letter-spacing:0}
+.health{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.health span{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--paper);border:1px solid var(--line);color:var(--sub)}
+.health .bad{color:var(--up);border-color:var(--up)}
+.sample{font-size:13px;color:var(--sub);margin-top:10px}
+</style>
+<header class="wrap top">
+  <div class="today" id="today"></div>
+  <h1 class="todo" id="todo">불러오는 중</h1>
+  <div class="health" id="health" aria-label="수집 상태"></div>
+  <div class="sample" id="sample" hidden>샘플 데이터예요. GitHub에서 첫 수집이 돌면 실제 공모주로 바뀝니다.</div>
+</header>
+
+<style>
+section[data-view]{display:none}section[data-view].on{display:block}
+h2{font-size:15px;font-weight:600;color:var(--sub);margin:28px 0 10px}
+.flow{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 14px 12px}
+.flow-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.flow-head b{font-size:17px}
+.flow-head span{font-size:13px;color:var(--sub)}
+.bars{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;height:150px;margin-top:14px;align-items:end}
+.cashline{position:absolute;left:0;right:0;border-top:2px dashed var(--sub);opacity:.55;pointer-events:none}
+.cashline i{position:absolute;right:0;top:-20px;font-style:normal;font-size:12px;color:var(--sub);background:var(--paper);padding:0 4px}
+.bar{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.bar .fill{border-radius:5px 5px 2px 2px;background:var(--ink);opacity:.82;min-height:2px}
+.bar.over .fill{background:var(--up);opacity:1}
+.bar.zero .fill{opacity:.15}
+.days{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:6px;text-align:center}
+.days div{font-size:12px;color:var(--sub);line-height:1.25}
+.days .is-today{color:var(--ink);font-weight:700}
+.days em{display:block;font-style:normal;font-weight:700;font-size:12px;height:15px}
+.days .e-up{color:var(--up)}
+.flow-note{font-size:14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.flow-note.warn{color:var(--up);font-weight:600}
+</style>
+
+<main id="main" class="wrap">
+<section data-view="ipo" class="on" aria-labelledby="h-flow">
+  <h2 id="h-flow">앞으로 2주, 청약에 묶이는 돈</h2>
+  <div class="flow" id="flow"></div>
+  <div id="ipo-lists"></div>
+</section>
+
+<style>
+.ticket{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);background:var(--paper);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.stub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 6px;background:var(--soft);
+  border-right:2px dashed var(--line)}
+.seal{width:58px;height:58px;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center;font-weight:700;font-size:17px;
+  transform:rotate(-9deg);letter-spacing:-.02em;animation:press .5s cubic-bezier(.2,1.4,.4,1) both}
+.seal.small{font-size:14px}
+@keyframes press{from{transform:rotate(-9deg) scale(1.5);opacity:0}to{transform:rotate(-9deg) scale(1);opacity:1}}
+.g-참여{color:var(--up)}.g-패스{color:var(--down)}.g-보통{color:var(--mid)}.g-스팩{color:var(--sub)}.g-정보부족{color:var(--sub)}
+.seal.g-정보부족,.seal.g-스팩{border-style:dashed}
+.pts{font-size:13px;color:var(--sub)}
+.body{padding:14px 14px 12px}
+.nm{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;overflow-wrap:anywhere}
+.uw{font-size:14px;color:var(--sub);margin-top:2px}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0}
+.sched div{background:var(--soft);border-radius:10px;padding:6px 7px}
+.sched dt{font-size:12px;color:var(--sub)}
+.sched dd{margin:0;font-size:14px;font-weight:600;white-space:nowrap}
+.sched .now{box-shadow:inset 0 0 0 2px var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.figs div{padding:2px 0}
+.figs dt{font-size:12px;color:var(--sub)}
+.figs dd{margin:0;font-size:18px;font-weight:700;white-space:nowrap}
+.figs dd.miss{font-size:14px;font-weight:500;color:var(--sub)}
+.money{font-size:14px;margin-top:10px;color:var(--sub)}
+.money b{color:var(--ink)}
+.why{font-size:14px;margin-top:6px;color:var(--sub)}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.body .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+.body .acts .btn{justify-content:center;padding:0 8px;font-size:14px;gap:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:500;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:active{background:var(--soft)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.edit{grid-column:1/-1;border-top:1px dashed var(--line);padding:14px;display:none;background:var(--soft)}
+.edit.on{display:block}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
+input,select{width:100%;min-height:44px;font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.hint{font-size:13px;color:var(--sub);margin-top:4px}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--sub);font-size:15px}
+@media(max-width:360px){.ticket{grid-template-columns:72px minmax(0,1fr)}.seal{width:52px;height:52px;font-size:15px}}
+</style>
+
+<section data-view="coin" aria-labelledby="h-coin">
+  <h2 id="h-coin">업비트 · 빗썸 · 코인원 이벤트</h2>
+  <div id="coin-list"></div>
+</section>
+<style>
+.ev{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;color:inherit;text-decoration:none;min-height:44px}
+.ev:active{background:var(--soft)}
+.ev-top{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub)}
+.ev-top b{color:var(--ink)}
+.ev-top .hot{color:var(--up);font-weight:700}
+.ev-top time{margin-left:auto}
+.ev p{margin:4px 0 0;font-weight:600;font-size:16px;line-height:1.45}
+.fail{background:var(--up-soft);color:var(--up);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.foot{font-size:14px;color:var(--sub);margin-top:12px}
+</style>
+
+<section data-view="calc" aria-labelledby="h-calc">
+  <h2 id="h-calc">가성비 비례 청약 계산</h2>
+  <div id="calc"></div>
+</section>
+<style>
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.result{font-size:15px}
+.ladder{list-style:none;margin:0;padding:0}
+.ladder li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.ladder li:last-child{border-bottom:0}
+.ladder .n{font-size:22px;font-weight:700}
+.ladder .ap{font-size:14px;color:var(--sub)}
+.ladder .dep{font-size:20px;font-weight:700;white-space:nowrap}
+.ladder li:first-child .dep{color:var(--up)}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.cmp div{background:var(--soft);border-radius:12px;padding:10px}
+.cmp .win{box-shadow:inset 0 0 0 2px var(--up)}
+.cmp dt{font-size:13px;color:var(--sub)}
+.cmp dd{margin:2px 0 0;font-size:22px;font-weight:700}
+</style>
+
+<section data-view="set" aria-labelledby="h-set">
+  <h2 id="h-set">내 설정 (이 폰에만 저장)</h2>
+  <div id="settings"></div>
+</section>
+<style>
+.saved{font-size:14px;color:var(--up);margin-left:8px}
+.weights{list-style:none;padding:0;margin:8px 0 0}
+.weights li{display:grid;grid-template-columns:92px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px;padding:4px 0}
+.weights .track{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.weights .track i{display:block;height:100%;background:var(--ink)}
+.weights li span:last-child{text-align:right;font-weight:600}
+.url{font-size:13px;color:var(--sub);overflow-wrap:anywhere;margin-top:8px}
+.danger{color:var(--up);border-color:var(--up)}
+p.desc{font-size:14px;color:var(--sub);margin:8px 0 0}
+</style>
+</main>
+
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;border:0;background:none;
+  color:var(--sub);font:inherit;font-size:12px;cursor:pointer}
+nav.tabs svg{width:22px;height:22px}
+nav.tabs button[aria-current=page]{color:var(--ink);font-weight:700}
+nav.tabs button[aria-current=page] svg{stroke-width:2.4}
+</style>
+<nav class="tabs" aria-label="화면 이동"><div class="in">
+  <button data-go="ipo" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>공모주</button>
+  <button data-go="coin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/></svg>코인</button>
+  <button data-go="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg>비례 계산</button>
+  <button data-go="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>설정</button>
+</div></nav>
+
+<script src="logic.js"></script>
+<script>
+{
+'use strict';
+const L = window.IPOLogic;
+const $ = (s, el) => (el || document).querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won = (n) => n == null || !isFinite(n) ? '-' : Math.round(n).toLocaleString('ko-KR') + '원';
+const man = (n) => !n ? '0원' : n >= 1e8 ? (n / 1e8).toLocaleString('ko-KR', {maximumFractionDigits: 2}) + '억' : n >= 1e4 ? Math.round(n / 1e4).toLocaleString('ko-KR') + '만원' : won(n);
+const md = (s) => s ? `${+s.slice(5, 7)}/${+s.slice(8, 10)}` : '미정';
+const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+const localISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const TODAY = localISO(new Date());
+const addDays = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); return localISO(new Date(y, m - 1, d + n)); };
+const dowOf = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).getDay(); };
+const ICON = {
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  calc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+};
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('zz.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('zz.' + k, JSON.stringify(v)); } catch (e) {} },
+};
+let settings = Object.assign({accounts: 1, cash: 5000000}, store.get('settings', {}));
+let overrides = store.get('overrides', {});
+let D = {ipos: {items: []}, coins: {items: [], status: {}}, hist: [], weights: L.DEFAULT_WEIGHTS, manual: {}, status: {steps: {}}};
+const calcState = {id: '', price: '', rate: '', budget: ''};
+
+async function loadJSON(name, d) {
+  if (window.__DATA__ && name in window.__DATA__) return window.__DATA__[name];
+  try { const r = await fetch('data/' + name + '?t=' + Date.now()); return r.ok ? await r.json() : d; } catch (e) { return d; }
+}
+
+const merged = (i) => Object.assign({}, i, D.manual[i.id] || {}, overrides[i.id] || {});
+const scored = () => (D.ipos.items || []).map((raw) => { const i = merged(raw); i.r = L.scoreIpo(i, D.hist, D.weights); return i; });
+const planAmount = (i) => (overrides[i.id] || {}).plan || (i.offerPrice ? L.minDeposit(i.offerPrice, i.minShares || 10) * settings.accounts : 0);
+
+// ---------- 머리말: 오늘 할 일 ----------
+function renderTop(list) {
+  const d = new Date();
+  $('#today').innerHTML = `<span class="dot" aria-hidden="true"></span>${d.getMonth() + 1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일 · 업데이트 ${esc((D.ipos.updated || '-').slice(5))}`;
+  const tom = addDays(TODAY, dowOf(TODAY) === 5 ? 3 : 1);
+  const jobs = [];
+  for (const i of list) {
+    const g = i.r.grade;
+    if (i.listDate === TODAY) jobs.push([0, `${i.name} 9시~9시 5분 매도`]);
+    if (i.subEnd === TODAY && g !== '패스') jobs.push([1, `${i.name} 청약 마감 (비례는 오후 3시쯤)`]);
+    if (i.subStart === TODAY && i.subEnd !== TODAY && g !== '패스') jobs.push([2, `${i.name} 청약 시작`]);
+    if (i.refund === TODAY) jobs.push([3, `${i.name} 환불 들어옴`]);
+    if (i.listDate === tom) jobs.push([4, `내일 ${i.name} 상장`]);
+  }
+  jobs.sort((a, b) => a[0] - b[0]);
+  const urgentCoin = (D.coins.items || []).find((c) => c.urgent && (c.found || '').slice(0, 10) === TODAY);
+  if (urgentCoin) jobs.push([5, `${urgentCoin.exchange} 선착순 이벤트`]);
+  $('#todo').innerHTML = jobs.length
+    ? esc(jobs[0][1]) + (jobs.length > 1 ? `<small>${jobs.slice(1, 4).map((j) => esc(j[1])).join(' / ')}</small>` : '')
+    : '오늘은 할 일이 없어요<small>다음 청약 일정은 아래 막대와 목록에서 확인하세요</small>';
+  const chips = [];
+  for (const [k, v] of Object.entries(D.status.steps || {})) if (!v.ok) chips.push(`<span class="bad" title="${esc(v.error || '')}">${esc(k)} 실패</span>`);
+  for (const [k, v] of Object.entries(D.coins.status || {})) if (!v.ok) chips.push(`<span class="bad" title="${esc(v.error || '')}">${esc(k)} 수집 실패</span>`);
+  chips.push(`<span>상장 결과 표본 ${D.hist.length}건</span>`);
+  $('#health').innerHTML = chips.join('');
+  $('#sample').hidden = !D.ipos.sample;
+}
+
+// ---------- 2주 자금 막대 ----------
+function renderFlow(list) {
+  const days = [];
+  let d = TODAY;
+  while (days.length < 10) { if (dowOf(d) % 6 !== 0) days.push(d); d = addDays(d, 1); }
+  const plans = list.filter((i) => i.subStart && i.refund && (i.refund > TODAY));
+  const locked = days.map((day) => plans.filter((p) => p.subStart <= day && day < p.refund).reduce((a, p) => a + planAmount(p), 0));
+  const marks = days.map((day) => {
+    const m = [];
+    for (const i of list) { if (i.subStart === day) m.push('청'); if (i.refund === day) m.push('환'); if (i.listDate === day) m.push('상'); }
+    return [...new Set(m)];
+  });
+  const cash = settings.cash || 0;
+  const peak = Math.max(...locked, 1);
+  const overIdx = locked.findIndex((v) => v > cash);
+  // 가용 자금이 막대보다 훨씬 크면 점선은 빼고 막대를 크게 보여준다
+  const cashInRange = cash <= peak * 1.6;
+  const top = cashInRange ? Math.max(cash, peak) * 1.12 : peak * 1.25;
+  const cashY = (cash / top) * 100;
+  $('#flow').innerHTML = `
+    <div class="flow-head"><b>최대 ${man(Math.max(...locked))} 묶임 · ${+days[0].slice(5,7)}월 ${+days[0].slice(8)}일부터</b><span>${settings.accounts}계좌 균등 기준 · 가용 ${man(cash)}${cashInRange ? '' : ' (막대보다 훨씬 위)'}</span></div>
+    <div class="bars" role="img" aria-label="${days.map((day, k) => `${md(day)} ${man(locked[k])}`).join(', ')}">
+      ${cashInRange ? `<div class="cashline" style="bottom:${cashY}%"><i>가용 ${man(cash)}</i></div>` : ''}
+      ${locked.map((v, k) => `<div class="bar ${v > cash ? 'over' : ''} ${v === 0 ? 'zero' : ''}"><div class="fill" style="height:${Math.max(1.5, (v / top) * 100)}%"></div></div>`).join('')}
+    </div>
+    <div class="days" aria-hidden="true">${days.map((day, k) => `<div class="${day === TODAY ? 'is-today' : ''}"><em class="${marks[k].includes('청') ? 'e-up' : ''}">${marks[k].join('')}</em>${day === TODAY ? '오늘' : +day.slice(8)}<br>${DOW[dowOf(day)]}</div>`).join('')}</div>
+    <div class="flow-note ${overIdx >= 0 ? 'warn' : ''}">${overIdx >= 0
+      ? `${md(days[overIdx])}에 ${man(locked[overIdx] - cash)} 부족해요. 앞 종목 환불 전이라 돈이 아직 안 돌아와요.`
+      : plans.length ? '가용 자금 안에서 모든 청약에 균등으로 참여할 수 있어요.' : '앞으로 2주 동안 잡힌 청약이 없어요.'}</div>`;
+}
+
+// ---------- 공모주 카드 ----------
+function fig(label, v, unit) {
+  const has = typeof v === 'number' && isFinite(v);
+  return `<div><dt>${label}</dt><dd class="${has ? '' : 'miss'}">${has ? v.toLocaleString('ko-KR') + unit : '입력 필요'}</dd></div>`;
+}
+function ticket(i) {
+  const r = i.r, o = overrides[i.id] || {};
+  const dep = i.offerPrice ? L.minDeposit(i.offerPrice, i.minShares || 10) : null;
+  const now = (a, b) => (a && a <= TODAY && TODAY <= (b || a)) ? 'now' : '';
+  const band = i.bandLow ? ` · 밴드 ${i.bandLow.toLocaleString()}~${i.bandHigh.toLocaleString()}${i.band ? ' ' + i.band : ''}` : (i.band ? ' · ' + i.band : '');
+  const id = esc(i.id);
+  const fld = (f, lab, val, ph, mode) => `<div><label for="f-${id}-${f}">${lab}</label><input id="f-${id}-${f}" data-f="${f}" ${mode} value="${esc(val ?? '')}" placeholder="${esc(ph ?? '')}"></div>`;
+  return `<article class="ticket" data-id="${id}" aria-labelledby="n-${id}">
+    <div class="stub"><div class="seal g-${esc(r.grade)} ${r.grade.length > 2 ? 'small' : ''}" aria-label="판정 ${esc(r.grade)}">${esc(r.grade)}</div>
+      ${r.score != null ? `<div class="pts">${r.score}점</div>` : ''}</div>
+    <div class="body">
+      <h3 class="nm" id="n-${id}">${esc(i.name)}</h3>
+      <div class="uw">${esc((i.underwriters || []).join(', ') || '주관사 확인 중')}</div>
+      <dl class="sched">
+        <div class="${now(i.subStart, i.subEnd)}"><dt>청약</dt><dd>${md(i.subStart)}–${md(i.subEnd).split('/').pop()}</dd></div>
+        <div class="${now(i.refund)}"><dt>환불</dt><dd>${md(i.refund)}</dd></div>
+        <div class="${now(i.listDate)}"><dt>상장</dt><dd>${md(i.listDate)}</dd></div>
+      </dl>
+      ${i.isSpac ? '' : `<dl class="figs">${fig('확약', i.lockup, '%')}${fig('유통가능', i.float, '%')}${fig('기관경쟁률', i.instComp, ':1')}</dl>`}
+      <div class="money">공모가 <b>${won(i.offerPrice)}</b>${esc(band)}<br>균등 최소 <b>${dep ? won(dep) : '-'}</b>${settings.accounts > 1 && dep ? ` × ${settings.accounts}계좌` : ''}${o.plan ? ` · 계획 ${man(o.plan)}` : ''}</div>
+      ${r.note ? `<div class="why">${esc(r.note)}</div>` : ''}
+      <div class="acts">
+        <button class="btn" data-act="edit" aria-expanded="false" aria-controls="e-${id}">${ICON.edit}수치 입력</button>
+        <button class="btn" data-act="calc">${ICON.calc}비례 계산</button>
+        ${i.dartUrl ? `<a class="btn" href="${esc(i.dartUrl)}" target="_blank" rel="noopener">${ICON.doc}공시</a>` : ''}
+      </div>
+    </div>
+    <div class="edit" id="e-${id}">
+      <div class="fields">
+        ${fld('lockup', '확약 %', o.lockup, i.lockup, 'inputmode="decimal"')}
+        ${fld('float', '유통가능 %', o.float, i.float, 'inputmode="decimal"')}
+        ${fld('instComp', '기관경쟁률', o.instComp, i.instComp, 'inputmode="decimal"')}
+        <div><label for="f-${id}-band">밴드 위치</label><select id="f-${id}-band" data-f="band">${['', '상단초과', '상단', '밴드내', '하단', '하단미만'].map((b) => `<option value="${b}" ${(o.band || '') === b ? 'selected' : ''}>${b || '공시값 사용'}</option>`).join('')}</select></div>
+        <div><label for="f-${id}-listDate">상장일</label><input id="f-${id}-listDate" type="date" data-f="listDate" value="${esc(o.listDate || '')}"></div>
+        ${fld('plan', '투입 계획 (원)', o.plan, planAmount(i), 'inputmode="numeric"')}
+      </div>
+      <p class="hint">비워 두면 공시에서 읽은 값을 써요. 이 폰에만 저장돼요.</p>
+      <div class="acts"><button class="btn primary" data-act="save">저장하고 다시 판정</button><button class="btn" data-act="clear">입력값 지우기</button></div>
+    </div>
+  </article>`;
+}
+
+function renderIpo() {
+  const list = scored();
+  renderTop(list); renderFlow(list);
+  const active = list.filter((i) => (i.subEnd || '') >= TODAY);
+  const waiting = list.filter((i) => (i.subEnd || '') < TODAY && (i.listDate || '') >= TODAY);
+  const past = list.filter((i) => (i.subEnd || '') < TODAY && !((i.listDate || '') >= TODAY));
+  let h = `<h2>청약 진행·예정</h2>` + (active.length ? active.map(ticket).join('') : '<div class="empty">예정된 청약이 없어요. 새 공모주가 잡히면 텔레그램으로 알려드려요.</div>');
+  if (waiting.length) h += `<h2>상장 대기 · 당일 9시~9시 5분 매도</h2>` + waiting.map(ticket).join('');
+  if (past.length) h += `<h2>지난 공모주</h2>` + past.slice(-5).reverse().map(ticket).join('');
+  $('#ipo-lists').innerHTML = h;
+}
+
+$('#ipo-lists').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const card = b.closest('.ticket'), id = card.dataset.id;
+  if (b.dataset.act === 'edit') {
+    const open = $('.edit', card).classList.toggle('on');
+    b.setAttribute('aria-expanded', open);
+    if (open) $('.edit input', card).focus();
+  }
+  if (b.dataset.act === 'calc') { calcState.id = id; calcState.price = ''; go('calc'); }
+  if (b.dataset.act === 'save') {
+    const o = {};
+    card.querySelectorAll('[data-f]').forEach((el) => {
+      const v = el.value.trim(); if (!v) return;
+      if (['band', 'listDate'].includes(el.dataset.f)) o[el.dataset.f] = v;
+      else { const n = parseFloat(v.replace(/[,\s원%]/g, '')); if (isFinite(n)) o[el.dataset.f] = n; }
+    });
+    overrides[id] = o; store.set('overrides', overrides); renderIpo();
+    const again = document.querySelector(`.ticket[data-id="${CSS.escape(id)}"] .nm`); if (again) again.scrollIntoView({block: 'center'});
+  }
+  if (b.dataset.act === 'clear') { delete overrides[id]; store.set('overrides', overrides); renderIpo(); }
+});
+
+// ---------- 코인 ----------
+function renderCoin() {
+  const st = D.coins.status || {};
+  const bad = Object.entries(st).filter(([, v]) => !v.ok).map(([k]) => k);
+  const items = D.coins.items || [];
+  $('#coin-list').innerHTML =
+    (bad.length ? `<div class="fail" role="status">${esc(bad.join(', '))} 공지를 못 읽었어요. 거래소 앱에서 직접 확인해 주세요.</div>` : '') +
+    (items.length ? items.map((c) => `<a class="ev" href="${esc(c.url)}" target="_blank" rel="noopener">
+        <div class="ev-top"><b>${esc(c.exchange)}</b>${c.urgent ? '<span class="hot">선착순·퀴즈</span>' : ''}<time>${esc(md((c.found || c.date || '').slice(0, 10)))} ${esc((c.found || '').slice(11, 16))}</time></div>
+        <p>${esc(c.title)}</p></a>`).join('')
+      : '<div class="empty">아직 잡힌 이벤트가 없어요. 새 이벤트가 뜨면 텔레그램으로 알려드려요.</div>') +
+    '<p class="foot">리워드 1천 원 미만, 당첨자 발표, 점검 공지는 뺐어요. 출금 수수료가 1천 원이라 리워드는 모았다가 출금하세요.</p>';
+}
+
+// ---------- 비례 계산 ----------
+function renderCalc() {
+  const list = scored().filter((i) => !i.isSpac);
+  const sel = list.find((i) => i.id === calcState.id);
+  const price = parseFloat(calcState.price) || (sel && sel.offerPrice) || 0;
+  const rate = parseFloat(calcState.rate) || 0;
+  const budget = parseFloat(calcState.budget) || settings.cash;
+  let h = `<div class="panel">
+    <label for="c-id">종목</label>
+    <select id="c-id"><option value="">직접 입력</option>${list.map((i) => `<option value="${esc(i.id)}" ${i.id === calcState.id ? 'selected' : ''}>${esc(i.name)}</option>`).join('')}</select>
+    <div class="fields" style="margin-top:10px">
+      <div><label for="c-price">공모가 (원)</label><input id="c-price" inputmode="numeric" value="${esc(calcState.price)}" placeholder="${esc(sel && sel.offerPrice ? sel.offerPrice : '예: 23000')}"></div>
+      <div><label for="c-rate">비례 경쟁률</label><input id="c-rate" inputmode="decimal" value="${esc(calcState.rate)}" placeholder="예: 1640"></div>
+    </div>
+    <p class="hint">청약 둘째 날 오후 3시쯤 유튜브 라이브에 나오는 증권사별 비례 경쟁률을 넣으세요.</p>
+  </div>`;
+  if (price && rate) {
+    const spots = L.sweetSpots(price, rate, 5, 10);
+    h += `<div class="panel result" aria-live="polite"><ol class="ladder">${spots.map((s) => `<li><span class="n">${s.shares}주</span><span class="ap">${s.applyShares.toLocaleString()}주 신청</span><span class="dep">${man(s.deposit)}</span></li>`).join('')}</ol>
+      <p class="desc">오사육입(소수 첫째 자리 6 이상 올림) 기준이에요. 두 줄 사이 금액을 넣어도 윗줄과 같은 주수라서, 다음 줄을 못 채우면 윗줄 금액만 넣는 게 가성비예요.</p></div>`;
+    if (settings.accounts > 1) {
+      const cmp = L.compareSplit(price, rate, budget, settings.accounts, 10);
+      h += `<div class="panel"><label for="c-budget">넣을 수 있는 증거금 (원)</label><input id="c-budget" inputmode="numeric" value="${esc(calcState.budget)}" placeholder="${esc(settings.cash)}">
+        <dl class="cmp"><div class="${cmp.together > cmp.split ? 'win' : ''}"><dt>한 계좌에 ${man(budget)}</dt><dd>${cmp.together}주</dd></div>
+        <div class="${cmp.split > cmp.together ? 'win' : ''}"><dt>${settings.accounts}계좌에 ${man(budget / settings.accounts)}씩</dt><dd>${cmp.split}주</dd></div></dl>
+        <p class="desc">비례 주수만 비교했어요. 나눠 넣으면 균등도 계좌마다 따로 받아요.</p></div>`;
+    }
+  } else {
+    h += '<div class="empty">공모가와 비례 경쟁률을 넣으면 1주, 2주를 받는 최소 증거금이 나와요.</div>';
+  }
+  $('#calc').innerHTML = h;
+  for (const [sel_, key] of [['#c-id', 'id'], ['#c-price', 'price'], ['#c-rate', 'rate'], ['#c-budget', 'budget']]) {
+    const el = $(sel_); if (!el) continue;
+    el.addEventListener('change', () => {
+      calcState[key] = el.value.replace(/[,\s원]/g, '');
+      if (key === 'id') calcState.price = '';
+      const focusId = document.activeElement && document.activeElement.id;
+      renderCalc();
+      const f = focusId && document.getElementById(focusId); if (f && f.tagName !== 'SELECT') f.focus();
+    });
+  }
+}
+
+// ---------- 설정 ----------
+function renderSet() {
+  const base = location.href.replace(/[#?].*$/, '').replace(/index\.html$/, '').replace(/\/?$/, '/');
+  const ics = base.replace(/^https?:/, 'webcal:') + 'calendar.ics';
+  const w = D.weights;
+  const rows = [['확약', w.lockup], ['유통가능', w.float], ['기관경쟁률', w.instComp], ['밴드 위치', w.band]];
+  $('#settings').innerHTML = `<div class="panel">
+      <div class="fields">
+        <div><label for="s-acc">청약 계좌 수</label><select id="s-acc"><option value="1" ${settings.accounts == 1 ? 'selected' : ''}>1개</option><option value="2" ${settings.accounts == 2 ? 'selected' : ''}>2개</option></select></div>
+        <div><label for="s-cash">가용 자금 (원)</label><input id="s-cash" inputmode="numeric" value="${esc((settings.cash || 0).toLocaleString('ko-KR'))}"></div>
+      </div>
+      <p class="hint">현금과 마이너스 통장 한도를 합친 금액이에요. 자금 막대의 점선이 이 금액이에요.</p>
+      <div class="acts"><button class="btn primary" id="s-save">설정 저장</button><span class="saved" id="s-ok" role="status"></span></div></div>
+    <h2>아이폰 캘린더 구독</h2><div class="panel">
+      <a class="btn primary" href="${esc(ics)}">캘린더에 구독 추가</a>
+      <p class="desc">청약 마감일 오후 3시(비례 넣을 시간)와 상장일 오전 8시 55분에 알람이 울려요. 버튼이 안 되면 설정 › 캘린더 › 계정 › 계정 추가 › 기타 › 구독 캘린더 추가에 아래 주소를 넣으세요.</p>
+      <div class="url">${esc(ics)}</div></div>
+    <h2>판정 기준</h2><div class="panel">
+      <p class="desc" style="margin:0">최근 공모주와 비교한 순위로 0~100점을 매겨요. 65점 이상 참여, 40~64점 보통, 39점 이하 패스. 확약 2% 미만이나 유통가능 50% 초과는 점수와 상관없이 패스예요.</p>
+      <ul class="weights" aria-label="현재 가중치">${rows.map(([k, v]) => `<li><span>${k}</span><span class="track"><i style="width:${Math.round((v || 0) * 100)}%"></i></span><span>${Math.round((v || 0) * 100)}%</span></li>`).join('')}</ul>
+      <p class="desc">상장 결과 ${D.hist.length}건으로 보정한 값이에요. 30건이 쌓이면 기본값과 데이터를 반반 반영하고, 그 뒤로는 데이터 쪽으로 옮겨가요. 참고용이고 최종 판단은 본인 몫이에요.</p></div>
+    <div class="acts" style="margin-top:16px"><button class="btn danger" id="s-reset">직접 입력한 수치 모두 지우기</button></div>`;
+  $('#s-save').onclick = () => {
+    settings.accounts = parseInt($('#s-acc').value, 10);
+    settings.cash = parseFloat($('#s-cash').value.replace(/[,\s원]/g, '')) || 0;
+    store.set('settings', settings); renderIpo(); renderCalc();
+    $('#s-ok').textContent = '저장했어요';
+  };
+  $('#s-reset').onclick = (e) => {
+    const b = e.currentTarget;
+    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = '한 번 더 누르면 지워져요'; return; }
+    overrides = {}; store.set('overrides', {}); renderIpo();
+    b.textContent = '지웠어요'; delete b.dataset.armed;
+  };
+}
+
+// ---------- 탭 ----------
+const VIEWS = ['ipo', 'coin', 'calc', 'set'];
+function go(v, fromHash) {
+  if (!VIEWS.includes(v)) v = 'ipo';
+  document.querySelectorAll('section[data-view]').forEach((s) => s.classList.toggle('on', s.dataset.view === v));
+  document.querySelectorAll('nav.tabs button').forEach((b) => b.dataset.go === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  if (v === 'calc') renderCalc();
+  if (!fromHash && location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav.tabs button').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
+window.addEventListener('hashchange', () => go(location.hash.slice(1), true));
+
+(async () => {
+  const [ipos, coins, hist, weights, manual, status] = await Promise.all([
+    loadJSON('ipos.json', {items: []}), loadJSON('coin_events.json', {items: [], status: {}}),
+    loadJSON('history.json', {items: []}), loadJSON('weights.json', {}),
+    loadJSON('manual.json', {}), loadJSON('status.json', {steps: {}}),
+  ]);
+  D = {ipos, coins, hist: hist.items || [], weights: weights.weights || L.DEFAULT_WEIGHTS, manual, status};
+  renderIpo(); renderCoin(); renderCalc(); renderSet();
+  go(location.hash.slice(1) || 'ipo', true);
+})();
+}
+</script>
+</body>
+</html>

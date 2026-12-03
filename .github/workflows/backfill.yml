@@ -1,0 +1,23 @@
+name: backfill
+# 처음 한 번만 Actions 탭에서 수동 실행: 2025년 7월 이후 공모주 상장 결과로 가중치 계산
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python scripts/backfill.py
+      - run: |
+          git config user.name "ipo-bot"
+          git config user.email "ipo-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "data: backfill"
+          git push
