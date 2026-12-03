@@ -48,6 +48,14 @@ def list_filings(days=75):
     return out
 
 
+def is_ipo_filing(f):
+    """비상장사의 지분증권 증권신고서만 (파생결합증권·채무증권·소액공모·상장사 유상증자 제외)"""
+    nm = f.get("report_nm", "")
+    if "증권신고서(지분증권)" not in nm or "소액" in nm:
+        return False
+    return not (f.get("corp_cls") in ("Y", "K") or f.get("stock_code"))
+
+
 def pick(d, *keys):
     for k in keys:
         v = d.get(k)
@@ -72,11 +80,12 @@ def won(s):
         return None
 
 
-def equity_info(corp_code, rcept_dt):
-    d = date(int(rcept_dt[:4]), int(rcept_dt[4:6]), int(rcept_dt[6:8]))
+def equity_info(corp_code, first_dt):
+    """증권신고서 주요정보. 최초 신고일 기준으로 잡혀서 최초 신고일 ~ 오늘로 조회"""
+    d = date(int(first_dt[:4]), int(first_dt[4:6]), int(first_dt[6:8]))
     j = get_json("estkRs.json", corp_code=corp_code,
-                 bgn_de=(d - timedelta(days=3)).strftime("%Y%m%d"),
-                 end_de=(d + timedelta(days=3)).strftime("%Y%m%d"))
+                 bgn_de=(d - timedelta(days=10)).strftime("%Y%m%d"),
+                 end_de=today_kst().strftime("%Y%m%d"))
     info = {"underwriters": []}
     for g in j.get("group", []):
         title = g.get("title", "")
@@ -132,22 +141,19 @@ def collect(days=75, keep_old=False, prev_file="ipos.json"):
     if not KEY:
         raise RuntimeError("DART_API_KEY 환경변수가 없습니다")
     hol = kr_holidays([today_kst().year, today_kst().year + 1])
-    filings = list_filings(days)
-    # 상장 전 기업(기타법인 E)만, 회사별 최신 신고서(정정 포함) 1건
-    latest = {}
+    filings = [f for f in list_filings(days) if is_ipo_filing(f)]
+    by_corp = {}
     for f in filings:
-        if f.get("corp_cls") not in ("E", "N") and f.get("stock_code"):
-            continue
-        cur = latest.get(f["corp_code"])
-        if not cur or f["rcept_no"] > cur["rcept_no"]:
-            latest[f["corp_code"]] = f
+        by_corp.setdefault(f["corp_code"], []).append(f)
 
     prev = {x["id"]: x for x in load(prev_file, {}).get("items", [])}
     items = []
-    for corp_code, f in latest.items():
+    for corp_code, fs in by_corp.items():
+        fs.sort(key=lambda f: f["rcept_no"])
+        f = fs[-1]
         name = f["corp_name"]
         try:
-            info = equity_info(corp_code, f["rcept_dt"])
+            info = equity_info(corp_code, fs[0]["rcept_dt"])
         except Exception as e:
             info = {"error": str(e)}
         method = info.get("method") or ""
@@ -156,24 +162,31 @@ def collect(days=75, keep_old=False, prev_file="ipos.json"):
         p = prev.get(corp_code, {})
         parsed = {}
         if p.get("rcept_no") != f["rcept_no"]:  # 새 신고서일 때만 본문 다시 읽기
-            try:
-                parsed = parse_all(document_text(f["rcept_no"]))
-            except Exception as e:
-                parsed = {"parseError": str(e)}
+            # '발행조건확정' 정정본엔 수요예측 결과만 있어서, 바로 앞 전체 신고서도 읽어 빈 값을 채운다
+            docs = [f] + ([g for g in fs[:-1] if "발행조건확정" not in g["report_nm"]][-1:] if len(fs) > 1 else [])
+            for g in docs:
+                try:
+                    got = parse_all(document_text(g["rcept_no"]))
+                except Exception as e:
+                    got = {"parseError": str(e)}
+                for k, v in got.items():
+                    if v is not None and parsed.get(k) is None:
+                        parsed[k] = v
         sub_start, sub_end = parse_period(info.get("subPeriod") or parsed.get("subPeriod"))
         item = dict(p)  # 이전 값 유지 후 덮어쓰기
         item.update({
             "id": corp_code,
             "name": name,
             "isSpac": bool(re.search(r"스팩|기업인수목적", name)),
+            "isReit": "위탁관리부동산투자회사" in name or "리츠" in name,
             "rcept_no": f["rcept_no"],
             "dartUrl": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={f['rcept_no']}",
-            "underwriters": info.get("underwriters") or p.get("underwriters") or [],
+            "underwriters": info.get("underwriters") or parsed.get("underwriters") or p.get("underwriters") or [],
             "subStart": sub_start or p.get("subStart"),
             "subEnd": sub_end or p.get("subEnd"),
         })
         for k, v in parsed.items():
-            if v is not None:
+            if v is not None and k not in ("underwriters", "subPeriod"):
                 item[k] = v
         if not item.get("offerPrice") and info.get("offerPriceRaw"):
             item["offerPrice"] = info["offerPriceRaw"]

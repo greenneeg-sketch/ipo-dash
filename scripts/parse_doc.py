@@ -64,47 +64,65 @@ def band_position(price, lo, hi):
     return "밴드내"
 
 
-def parse_lockup(text):
-    """의무보유확약 비율(%). 명시 문구 → '미확약' 비율로 역산 순서로 시도"""
-    m = _first([
-        r"의무\s*보유\s*확약\s*(?:비율|비중)[^0-9%]{0,40}" + NUM + r"\s*%",
-        r"확약\s*비율[^0-9%]{0,30}" + NUM + r"\s*%",
-    ], text)
-    if m:
-        v = _num(m.group(1))
-        if v is not None and 0 <= v <= 100:
-            return v
-    # 수요예측 결과 표: ... 미확약 [수량] [비율]% ...
-    seg = _section(text, "수요예측", 20000)
-    m = re.search(r"미\s*확약[^%]{0,80}?" + NUM + r"\s*%", seg)
-    if m:
-        v = _num(m.group(1))
-        if v is not None and 0 <= v <= 100:
-            return round(100 - v, 2)
-    return None
+def _row_tokens(seg, label_pos):
+    """표 한 줄: 라벨 뒤 숫자·'-' 토큰들 (다음 글자 라벨 전까지)"""
+    out = []
+    for tok in seg[label_pos:].split()[1:]:
+        if re.fullmatch(r"[\d,]+(?:\.\d+)?%?|-", tok):
+            out.append(tok)
+        elif out:
+            break
+    return out
 
+
+def parse_lockup(text):
+    """수요예측 '의무보유확약기간별 참여내역' 표의 합계 열: 확약 = 1 - 미확약 수량 / 합계 수량"""
+    i = text.rfind("의무보유확약기간별")
+    if i < 0:
+        return None
+    end = text.find("(라)", i)
+    seg = text[i:end if end > 0 else i + 6000]
+    mi = [m.start() for m in re.finditer(r"미\s*확약", seg)]
+    if not mi:
+        return None
+    last = mi[-1]
+    tot = [m.start() for m in re.finditer(r"합\s*계", seg) if m.start() > last]
+    if not tot:
+        return None
+    a, b = _row_tokens(seg, last), _row_tokens(seg[tot[0]:].replace("합 계", "합계"), 0)
+    if len(a) < 2 or len(b) < 2:
+        return None
+    q_mi, q_tot = _num(a[-2]), _num(b[-2])
+    if not q_tot or q_mi is None or q_mi > q_tot:
+        return None
+    return round(100 * (1 - q_mi / q_tot), 2)
 
 def parse_float_ratio(text):
-    m = _first([
-        r"유통\s*가능\s*(?:주식|물량)[^%]{0,300}?" + NUM + r"\s*%",
-        r"상장\s*(?:일|직후)\s*유통\s*가능[^%]{0,300}?" + NUM + r"\s*%",
-    ], text)
+    """[상장 이후 유통가능물량] 표의 합계 줄: 공모전·공모후·매각제한·유통가능 순서의 4번째 지분율"""
+    starts = [m.start() for m in re.finditer(r"\[\s*상장\s*이후\s*유통가능\s*물량\s*\]", text)]
+    if not starts:
+        return None
+    seg = text[starts[-1]:starts[-1] + 15000]
+    m = re.search(r"합\s*계(?:\s+[\d,]+\s+[\d.]+%){3}\s+[\d,]+\s+([\d.]+)%", seg)
     if m:
         v = _num(m.group(1))
         if v is not None and 0 < v <= 100:
             return v
     return None
 
-
 def parse_inst_comp(text):
-    seg = _section(text, "수요예측", 20000) or text
-    m = re.search(r"경\s*쟁\s*률[^0-9]{0,30}" + NUM + r"\s*(?::|대)\s*1", seg)
-    if m:
-        v = _num(m.group(1))
-        if v is not None and 1 <= v <= 5000:
-            return v
-    return None
-
+    """수요예측 참여 내역 표의 '경쟁률' 줄 마지막 값(합계)"""
+    i = text.rfind("수요예측 참여 내역")
+    if i < 0:
+        i = text.rfind("수요예측 결과")
+    if i < 0:
+        return None
+    m = re.search(r"경\s*쟁\s*률((?:\s+(?:[\d,]+(?:\.\d+)?|-))+)", text[i:i + 3000])
+    if not m:
+        return None
+    nums = [t for t in m.group(1).split() if t != "-"]
+    v = _num(nums[-1]) if nums else None
+    return v if v is not None and 1 <= v <= 10000 else None
 
 def parse_listing_date(text):
     m = re.search(r"상장\s*예정\s*일[^0-9]{0,30}(20\d{2})\s*[.년\-/]\s*(\d{1,2})\s*[.월\-/]\s*(\d{1,2})", text)
@@ -124,15 +142,26 @@ def parse_min_shares(text):
 
 
 def parse_sub_period(text):
-    m = re.search(r"청\s*약\s*(?:기\s*일|일\s*정|기\s*간)[^0-9]{0,20}(20\d{2}\s*[.년\-]\s*\d{1,2}\s*[.월\-]\s*\d{1,2}\s*일?)"
-                  r"\s*[~∼～\-]\s*((?:20\d{2}\s*[.년\-]\s*)?\d{1,2}\s*[.월\-]\s*\d{1,2})", text)
-    if not m:
-        return None
-    a, b = m.group(1), m.group(2)
-    if not re.match(r"20\d{2}", b):
-        b = re.match(r"20\d{2}", a).group(0) + "년 " + b
-    return a + " ~ " + b
+    D = r"20\d{2}\s*[.년\-]\s*\d{1,2}\s*[.월\-]\s*\d{1,2}\s*일?"
+    D2 = r"(?:20\d{2}\s*[.년\-]\s*)?\d{1,2}\s*[.월\-]\s*\d{1,2}"
+    for pat in [r"일반청약자\s*청약일\s*:\s*(" + D + r")\s*[~∼～\-]\s*(" + D2 + ")",
+                r"청\s*약\s*(?:기\s*일|일\s*정|기\s*간)[^0-9]{0,70}(" + D + r")\s*[~∼～\-]\s*(" + D2 + ")"]:
+        m = re.search(pat, text)
+        if m:
+            a, b = m.group(1), m.group(2)
+            if not re.match(r"20\d{2}", b):
+                b = re.match(r"20\d{2}", a).group(0) + "년 " + b
+            return a + " ~ " + b
+    return None
 
+
+def parse_underwriters(text):
+    """일반사항 표의 '인수인' 칸: 대표/공동 OO증권"""
+    out = []
+    for m in re.finditer(r"(?:대표|공동)\s*(?:주관회사)?\s*([가-힣A-Za-z]{2,12}(?:증권|금융투자))\s+보통주", text[:200000]):
+        if m.group(1) not in out:
+            out.append(m.group(1))
+    return out
 
 def _section(text, keyword, length):
     i = text.find(keyword)
@@ -153,4 +182,5 @@ def parse_all(text):
         "listDate": parse_listing_date(text),
         "minShares": parse_min_shares(text),
         "subPeriod": parse_sub_period(text),
+        "underwriters": parse_underwriters(text) or None,
     }
