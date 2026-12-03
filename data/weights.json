@@ -1,0 +1,22 @@
+{
+ "weights": {
+  "lockup": 0.35,
+  "float": 0.25,
+  "instComp": 0.25,
+  "band": 0.15
+ },
+ "n": 0,
+ "corr": {
+  "lockup": null,
+  "float": null,
+  "instComp": null,
+  "band": null
+ },
+ "pairs": {
+  "lockup": 0,
+  "float": 0,
+  "instComp": 0,
+  "band": 0
+ },
+ "updated": "2026-12-03 23:46"
+}
