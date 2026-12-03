@@ -57,6 +57,8 @@ def update(stock_code_of, ipos=None):
                     h[k] = i[k]
             why("이미 있음")
             continue
+        if i.get("listDate") and i.get("subEnd") and i["listDate"] <= i["subEnd"]:
+            i = dict(i, listDate=None)  # 청약보다 앞선 상장일은 잘못 읽은 값
         if i.get("listDate") and i["listDate"] > today:
             why("아직 상장 전")
             continue

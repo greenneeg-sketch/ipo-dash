@@ -155,42 +155,37 @@ def collect(days=75, keep_old=False, prev_file="ipos.json", budget_sec=None):
         by_corp.setdefault(f["corp_code"], []).append(f)
 
     prev = {x["id"]: x for x in load(prev_file, {}).get("items", [])}
-    items = []
-    for corp_code, allf in by_corp.items():
+
+    def handle(corp_code, allf):
+        """회사 하나 처리 → (item 또는 None, 시간초과로 미룸 여부)"""
         allf.sort(key=lambda f: f["rcept_no"])
         fs = [g for g in allf if "증권신고서" in g["report_nm"]]
         if not fs:
-            continue
+            return None, False
         prosp = [g for g in allf if "투자설명서" in g["report_nm"]]
         f = fs[-1]
         name = f["corp_name"]
+        p = prev.get(corp_code, {})
+        need_docs = p.get("rcept_no") != f["rcept_no"] or bool(prosp and p.get("prosp_no") != prosp[-1]["rcept_no"])
+        if need_docs and budget_sec and time.time() - t0 > budget_sec:
+            return (p or None), True  # 시간 초과: 다음 실행에서 이어서
         try:
             info = equity_info(corp_code, fs[0]["rcept_dt"])
         except Exception as e:
             info = {"error": str(e)}
         if info.get("method") and not is_new_listing(info["method"], ""):
-            continue  # 상장사 유상증자(주주배정·제3자배정 등) 제외
-        p = prev.get(corp_code, {})
+            return None, False  # 상장사 유상증자(주주배정·제3자배정 등) 제외
         parsed = {}
-        need_docs = p.get("rcept_no") != f["rcept_no"] or (prosp and p.get("prosp_no") != prosp[-1]["rcept_no"])
-        if need_docs and budget_sec and time.time() - t0 > budget_sec:
-            pending += 1  # 시간 초과: 다음 실행에서 이어서
-            if p:
-                items.append(p)
-            continue
-        if need_docs:  # 새 신고서·투자설명서가 있을 때만 본문 다시 읽기
-            # '발행조건확정' 정정본엔 수요예측 결과만 있어서, 바로 앞 전체 신고서도 읽어 빈 값을 채운다
-            # 최종 투자설명서(수요예측 결과 포함) → 최신 신고서 → 직전 전체 신고서 순서로 값을 채운다
+        if need_docs:
+            # 최종 투자설명서(수요예측 결과 포함) → 최신 신고서 → 직전 전체 신고서 순서로 빈 값을 채운다
             full = [g for g in fs[:-1] if "발행조건확정" not in g["report_nm"]][-1:]
-            docs = prosp[-1:] + [f] + full
             listing_checked = bool(info.get("method"))
-            for g in docs:
+            for g in prosp[-1:] + [f] + full:
                 try:
                     text = document_text(g["rcept_no"])
                     if not listing_checked:
                         if not is_new_listing(None, text[:300000]):
-                            parsed = {"notIpo": True}
-                            break
+                            return None, False
                         listing_checked = True
                     got = parse_all(text)
                 except Exception as e:
@@ -200,8 +195,6 @@ def collect(days=75, keep_old=False, prev_file="ipos.json", budget_sec=None):
                         parsed[k] = v
                 if all(parsed.get(k) is not None for k in ("offerPrice", "lockup", "float", "instComp", "bandHigh")):
                     break  # 필요한 값이 다 모이면 나머지 문서는 안 읽는다
-        if parsed.get("notIpo"):
-            continue
         sub_start, sub_end = parse_period(info.get("subPeriod") or parsed.get("subPeriod"))
         item = dict(p)  # 이전 값 유지 후 덮어쓰기
         item.update({
@@ -217,8 +210,12 @@ def collect(days=75, keep_old=False, prev_file="ipos.json", budget_sec=None):
             "subEnd": sub_end or p.get("subEnd"),
         })
         for k, v in parsed.items():
-            if v is not None and k not in ("underwriters", "subPeriod", "parseError"):
+            if v is not None and k not in ("underwriters", "subPeriod", "parseError", "listDate"):
                 item[k] = v
+        # 본문에서 찾은 상장일은 엉뚱한 날짜가 많아 청약 마감 뒤 60일 안일 때만 믿는다
+        ld = parsed.get("listDate")
+        if ld and item.get("subEnd") and item["subEnd"] < ld <= (date.fromisoformat(item["subEnd"]) + timedelta(days=60)).isoformat():
+            item["listDate"] = ld
         if not item.get("offerPrice") and info.get("offerPriceRaw"):
             item["offerPrice"] = info["offerPriceRaw"]
         if item.get("isSpac") and not item.get("offerPrice"):
@@ -226,7 +223,16 @@ def collect(days=75, keep_old=False, prev_file="ipos.json", budget_sec=None):
         if item.get("subEnd"):
             y, m, d = map(int, item["subEnd"].split("-"))
             item["refund"] = add_biz_days(date(y, m, d), 2, hol).isoformat()
-        items.append(item)
+        return item, False
+
+    # 공시 본문 내려받기가 느려서 여러 회사를 동시에 처리 (DART 한도 분당 1,000건 안쪽)
+    from concurrent.futures import ThreadPoolExecutor
+    items = []
+    with ThreadPoolExecutor(max_workers=int(os.environ.get("DART_WORKERS", "6"))) as ex:
+        for item, deferred in ex.map(lambda kv: handle(*kv), list(by_corp.items())):
+            pending += deferred
+            if item:
+                items.append(item)
 
     # 청약 끝난 지 60일 넘은 건 정리
     cutoff = (today_kst() - timedelta(days=60)).isoformat()

@@ -216,3 +216,19 @@ def test_new_listing_check():
     assert not cd.is_new_listing("주주배정후실권주일반공모", "")
     assert cd.is_new_listing(None, "상장을 위한 공모여부 인수 예 코스닥시장 신규상장 인수(주선)인")
     assert not cd.is_new_listing(None, "추가상장 예정")
+
+
+def test_history_ignores_listdate_before_subscription(monkeypatch, tmp_path):
+    import update_history as uh
+    monkeypatch.setattr("common.DATA", str(tmp_path))
+    monkeypatch.setattr(uh, "today_kst", lambda: date(2026, 12, 3))
+
+    class R:
+        text = '<item data="20261110|30000|41000|29000|35000|100" />'
+
+        def raise_for_status(self):
+            pass
+
+    monkeypatch.setattr(uh.S, "get", lambda *a, **k: R())
+    ipos = [{"id": "1", "name": "A", "subEnd": "2026-11-04", "listDate": "2023-06-26", "offerPrice": 20000}]
+    assert uh.update(lambda cid: "123456", ipos=ipos) == 1
