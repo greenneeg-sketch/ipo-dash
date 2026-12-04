@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 02:49",
+ "updated": "2026-12-04 19:59",
  "items": [
   {
    "id": "01158632",
@@ -749,6 +749,25 @@
    "refund": "2026-12-16"
   },
   {
+   "id": "00208709",
+   "name": "KTE",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261112000690",
+   "prosp_no": "20261204000309",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000690",
+   "underwriters": [
+    "NH투자증권"
+   ],
+   "subStart": "2026-12-14",
+   "subEnd": "2026-12-15",
+   "bandLow": 19000.0,
+   "bandHigh": 23000.0,
+   "float": 24.99,
+   "offerPrice": 19000.0,
+   "refund": "2026-12-17"
+  },
+  {
    "id": "00566418",
    "name": "엠디에스코리아",
    "isSpac": false,
@@ -785,25 +804,6 @@
    "bandHigh": 20200.0,
    "float": 38.84,
    "offerPrice": 17500.0,
-   "refund": "2026-12-17"
-  },
-  {
-   "id": "00208709",
-   "name": "KTE",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261112000690",
-   "prosp_no": null,
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000690",
-   "underwriters": [
-    "NH투자증권"
-   ],
-   "subStart": "2026-12-14",
-   "subEnd": "2026-12-15",
-   "bandLow": 19000.0,
-   "bandHigh": 23000.0,
-   "float": 24.99,
-   "offerPrice": 19000.0,
    "refund": "2026-12-17"
   },
   {

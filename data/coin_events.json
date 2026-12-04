@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-04 02:59",
+ "updated": "2026-12-04 20:04",
  "status": {
   "업비트": {
    "ok": false,
-   "error": "403 Client Error: Forbidden for url: https://api-manager.upbit.com/api/v1/announcements?os=web&page=1&per_page=40&category=all"
+   "error": "400 Client Error: Bad Request for url: https://api-manager.upbit.com/api/v1/announcements?os=web&page=1&per_page=40&category=all"
   },
   "빗썸": {
    "ok": false,
