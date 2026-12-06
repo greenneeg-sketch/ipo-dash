@@ -1,26 +1,6 @@
 {
- "updated": "2026-12-05 22:12",
+ "updated": "2026-12-06 12:09",
  "items": [
-  {
-   "id": "01158632",
-   "name": "진코스텍",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261001000586",
-   "prosp_no": "20261001000594",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000586",
-   "underwriters": [
-    "하나증권"
-   ],
-   "subStart": "2026-10-02",
-   "subEnd": "2026-10-06",
-   "bandLow": 19500.0,
-   "bandHigh": 23500.0,
-   "offerPrice": 23500.0,
-   "band": "상단",
-   "float": 58.44,
-   "refund": "2026-10-08"
-  },
   {
    "id": "01754737",
    "name": "엘리스",
