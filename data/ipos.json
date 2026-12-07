@@ -1,28 +1,6 @@
 {
- "updated": "2026-12-07 12:18",
+ "updated": "2026-12-08 00:01",
  "items": [
-  {
-   "id": "01754737",
-   "name": "엘리스",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261006000447",
-   "prosp_no": "20261006000451",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261006000447",
-   "underwriters": [
-    "미래에셋증권",
-    "삼성증권"
-   ],
-   "subStart": "2026-10-07",
-   "subEnd": "2026-10-08",
-   "bandLow": 70400.0,
-   "bandHigh": 90500.0,
-   "offerPrice": 90500.0,
-   "band": "상단",
-   "float": 20.77,
-   "instComp": 388.84,
-   "refund": "2026-10-13"
-  },
   {
    "id": "01749559",
    "name": "엠에스바이오",
@@ -810,9 +788,9 @@
    "name": "범한메카텍",
    "isSpac": false,
    "isReit": false,
-   "rcept_no": "20261124000540",
+   "rcept_no": "20261207000209",
    "prosp_no": null,
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000540",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000209",
    "underwriters": [
     "NH투자증권",
     "유진증권",
@@ -830,9 +808,9 @@
    "name": "피지티",
    "isSpac": false,
    "isReit": false,
-   "rcept_no": "20261120000538",
+   "rcept_no": "20261207000174",
    "prosp_no": null,
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120000538",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000174",
    "underwriters": [
     "한국투자증권",
     "유안타증권"
