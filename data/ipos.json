@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 22:14",
+ "updated": "2026-12-07 12:18",
  "items": [
   {
    "id": "01754737",
@@ -523,25 +523,6 @@
    "refund": "2026-11-27"
   },
   {
-   "id": "01950720",
-   "name": "제논",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261113001531",
-   "prosp_no": null,
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001531",
-   "underwriters": [
-    "삼성증권"
-   ],
-   "subStart": "2026-11-24",
-   "subEnd": "2026-11-25",
-   "bandLow": 9700.0,
-   "bandHigh": 12200.0,
-   "float": 29.07,
-   "offerPrice": 9700.0,
-   "refund": "2026-11-27"
-  },
-  {
    "id": "01880139",
    "name": "케이엠에프",
    "isSpac": false,
@@ -727,6 +708,25 @@
    "float": 40.12,
    "offerPrice": 8000.0,
    "refund": "2026-12-16"
+  },
+  {
+   "id": "01950720",
+   "name": "제논",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261113001531",
+   "prosp_no": "20261207000033",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001531",
+   "underwriters": [
+    "삼성증권"
+   ],
+   "subStart": "2026-12-14",
+   "subEnd": "2026-12-15",
+   "bandLow": 9700.0,
+   "bandHigh": 12200.0,
+   "float": 29.07,
+   "offerPrice": 9700.0,
+   "refund": "2026-12-17"
   },
   {
    "id": "00208709",
