@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 00:01",
+ "updated": "2026-12-08 16:33",
  "items": [
   {
    "id": "01749559",
@@ -613,32 +613,13 @@
    "refund": "2026-12-11"
   },
   {
-   "id": "01860700",
-   "name": "인터엑스",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261118000136",
-   "prosp_no": "20261203000015",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118000136",
-   "underwriters": [
-    "한국투자증권",
-    "BNK투자증권"
-   ],
-   "subStart": "2026-12-09",
-   "subEnd": "2026-12-10",
-   "bandLow": 10000.0,
-   "bandHigh": 13000.0,
-   "offerPrice": 10000.0,
-   "refund": "2026-12-14"
-  },
-  {
    "id": "01706509",
    "name": "다비오",
    "isSpac": false,
    "isReit": false,
-   "rcept_no": "20261125000586",
+   "rcept_no": "20261208000291",
    "prosp_no": "20261203000007",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125000586",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000291",
    "underwriters": [
     "대신증권"
    ],
@@ -648,6 +629,28 @@
    "bandHigh": 16600.0,
    "float": 38.88,
    "refund": "2026-12-14"
+  },
+  {
+   "id": "01860700",
+   "name": "인터엑스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261208000137",
+   "prosp_no": "20261208000139",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000137",
+   "underwriters": [
+    "한국투자증권",
+    "BNK투자증권"
+   ],
+   "subStart": "2026-12-09",
+   "subEnd": "2026-12-10",
+   "bandLow": 10000.0,
+   "bandHigh": 13000.0,
+   "offerPrice": 8000.0,
+   "refund": "2026-12-14",
+   "band": "하단미만",
+   "lockup": 0.08,
+   "instComp": 83.81
   },
   {
    "id": "01077540",
@@ -674,7 +677,7 @@
    "isSpac": false,
    "isReit": false,
    "rcept_no": "20261201000242",
-   "prosp_no": null,
+   "prosp_no": "20261208000190",
    "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000242",
    "underwriters": [
     "한국투자증권"
@@ -765,25 +768,6 @@
    "refund": "2026-12-17"
   },
   {
-   "id": "01044092",
-   "name": "이나인페이",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261117000140",
-   "prosp_no": null,
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000140",
-   "underwriters": [
-    "한국투자증권"
-   ],
-   "subStart": "2026-12-16",
-   "subEnd": "2026-12-17",
-   "bandLow": 7500.0,
-   "bandHigh": 10500.0,
-   "float": 28.73,
-   "offerPrice": 7500.0,
-   "refund": "2026-12-21"
-  },
-  {
    "id": "01182790",
    "name": "범한메카텍",
    "isSpac": false,
@@ -837,6 +821,25 @@
    "subEnd": "2027-01-12",
    "offerPrice": 2000.0,
    "refund": "2027-01-14"
+  },
+  {
+   "id": "01044092",
+   "name": "이나인페이",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261208000242",
+   "prosp_no": null,
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000242",
+   "underwriters": [
+    "한국투자증권"
+   ],
+   "subStart": "2027-01-19",
+   "subEnd": "2027-01-20",
+   "bandLow": 7500.0,
+   "bandHigh": 10500.0,
+   "float": 28.73,
+   "offerPrice": 7500.0,
+   "refund": "2027-01-22"
   },
   {
    "id": "02038432",
