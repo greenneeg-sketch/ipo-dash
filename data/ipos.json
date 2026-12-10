@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 07:18",
+ "updated": "2026-12-11 00:16",
  "items": [
   {
    "id": "01749559",
@@ -680,9 +680,9 @@
    "name": "데스틴파워",
    "isSpac": false,
    "isReit": false,
-   "rcept_no": "20261201000242",
-   "prosp_no": "20261208000190",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000242",
+   "rcept_no": "20261210000521",
+   "prosp_no": "20261210000526",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000521",
    "underwriters": [
     "한국투자증권"
    ],
@@ -690,9 +690,12 @@
    "subEnd": "2026-12-14",
    "bandLow": 8000.0,
    "bandHigh": 11000.0,
-   "float": 40.12,
-   "offerPrice": 8000.0,
-   "refund": "2026-12-16"
+   "float": 39.25,
+   "offerPrice": 6000.0,
+   "refund": "2026-12-16",
+   "band": "하단미만",
+   "lockup": 1.85,
+   "instComp": 217.02
   },
   {
    "id": "00566418",

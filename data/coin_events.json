@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 07:18",
+ "updated": "2026-12-11 00:20",
  "status": {
   "업비트": {
    "ok": false,
@@ -15,6 +15,16 @@
   }
  },
  "items": [
+  {
+   "id": "coinone-6043",
+   "title": "이벤트 [12월 2주 목요 코인 페스타] BGB 5천 원 이상 거래하면 100% 혜택 드려요! 2026-12-10",
+   "date": "",
+   "url": "https://coinone.co.kr/info/notice/6043",
+   "exchange": "코인원",
+   "urgent": false,
+   "rewardWon": null,
+   "found": "2026-12-11 00:20"
+  },
   {
    "id": "coinone-5942",
    "title": "이벤트 [API 거래 포함!] 데일리 거래왕 랭킹전4(총 상금 72,100 USDT) 2026-11-13",
