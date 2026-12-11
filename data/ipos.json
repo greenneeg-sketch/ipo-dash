@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 00:16",
+ "updated": "2026-12-11 20:31",
  "items": [
   {
    "id": "01749559",
@@ -702,9 +702,9 @@
    "name": "엠디에스코리아",
    "isSpac": false,
    "isReit": false,
-   "rcept_no": "20261203000078",
-   "prosp_no": "20261209000008",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000078",
+   "rcept_no": "20261211000512",
+   "prosp_no": "20261211000519",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000512",
    "underwriters": [
     "미래에셋증권"
    ],
@@ -712,18 +712,20 @@
    "subEnd": "2026-12-15",
    "bandLow": 9500.0,
    "bandHigh": 11500.0,
-   "float": 31.84,
-   "offerPrice": 9500.0,
-   "refund": "2026-12-17"
+   "float": 31.73,
+   "offerPrice": 11500.0,
+   "refund": "2026-12-17",
+   "band": "상단",
+   "instComp": 879.92
   },
   {
    "id": "01950720",
    "name": "제논",
    "isSpac": false,
    "isReit": false,
-   "rcept_no": "20261113001531",
-   "prosp_no": "20261207000033",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001531",
+   "rcept_no": "20261211000401",
+   "prosp_no": "20261211000406",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000401",
    "underwriters": [
     "삼성증권"
    ],
@@ -732,8 +734,9 @@
    "bandLow": 9700.0,
    "bandHigh": 12200.0,
    "float": 29.07,
-   "offerPrice": 9700.0,
-   "refund": "2026-12-17"
+   "offerPrice": 8000.0,
+   "refund": "2026-12-17",
+   "band": "하단미만"
   },
   {
    "id": "00208709",

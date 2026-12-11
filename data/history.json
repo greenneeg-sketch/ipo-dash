@@ -1844,6 +1844,21 @@
    "high": 2705.0,
    "openReturn": 20.0,
    "highReturn": 35.25
+  },
+  {
+   "id": "01795859",
+   "name": "엔키화이트햇",
+   "listDate": "2026-12-11",
+   "isSpac": false,
+   "lockup": 1.78,
+   "float": null,
+   "instComp": 933.57,
+   "band": "상단",
+   "offerPrice": 16500.0,
+   "open": 40150.0,
+   "high": 56800.0,
+   "openReturn": 143.33,
+   "highReturn": 244.24
   }
  ]
 }
