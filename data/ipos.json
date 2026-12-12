@@ -1,27 +1,6 @@
 {
- "updated": "2026-12-12 15:29",
+ "updated": "2026-12-13 08:00",
  "items": [
-  {
-   "id": "01749559",
-   "name": "엠에스바이오",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261007000327",
-   "prosp_no": "20261007000328",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000327",
-   "underwriters": [
-    "KB증권",
-    "케이비증권"
-   ],
-   "subStart": "2026-10-12",
-   "subEnd": "2026-10-13",
-   "bandLow": 6800.0,
-   "bandHigh": 7800.0,
-   "offerPrice": 7800.0,
-   "band": "상단",
-   "lockup": 30.62,
-   "refund": "2026-10-15"
-  },
   {
    "id": "00534729",
    "name": "디티에스",
