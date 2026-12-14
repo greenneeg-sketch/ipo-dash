@@ -1859,6 +1859,21 @@
    "high": 56800.0,
    "openReturn": 143.33,
    "highReturn": 244.24
+  },
+  {
+   "id": "02040710",
+   "name": "우리투자제1호스팩",
+   "listDate": "2026-12-14",
+   "isSpac": true,
+   "lockup": 0.0,
+   "float": null,
+   "instComp": null,
+   "band": null,
+   "offerPrice": 2000.0,
+   "open": 2315.0,
+   "high": 2400.0,
+   "openReturn": 15.75,
+   "highReturn": 20.0
   }
  ]
 }

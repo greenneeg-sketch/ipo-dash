@@ -1,27 +1,6 @@
 {
- "updated": "2026-12-13 23:21",
+ "updated": "2026-12-14 18:57",
  "items": [
-  {
-   "id": "00534729",
-   "name": "디티에스",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261012000308",
-   "prosp_no": "20261012000323",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012000308",
-   "underwriters": [
-    "대신증권"
-   ],
-   "subStart": "2026-10-13",
-   "subEnd": "2026-10-14",
-   "bandLow": 17000.0,
-   "bandHigh": 18500.0,
-   "offerPrice": 18500.0,
-   "band": "상단",
-   "lockup": 13.31,
-   "instComp": 983.98,
-   "refund": "2026-10-16"
-  },
   {
    "id": "02032951",
    "name": "에스케이증권제14호기업인수목적",
@@ -538,7 +517,7 @@
   },
   {
    "id": "02040710",
-   "name": "우리투자제1호기업인수목적",
+   "name": "우리투자제1호스팩",
    "isSpac": true,
    "isReit": false,
    "rcept_no": "20261130001296",
@@ -757,6 +736,25 @@
    "refund": "2026-12-17"
   },
   {
+   "id": "01013612",
+   "name": "피지티",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261207000174",
+   "prosp_no": "20261214000035",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000174",
+   "underwriters": [
+    "한국투자증권",
+    "유안타증권"
+   ],
+   "subStart": "2026-12-17",
+   "subEnd": "2026-12-18",
+   "bandLow": 18000.0,
+   "bandHigh": 20000.0,
+   "offerPrice": 18000.0,
+   "refund": "2026-12-22"
+  },
+  {
    "id": "01182790",
    "name": "범한메카텍",
    "isSpac": false,
@@ -774,25 +772,6 @@
    "bandLow": 22800.0,
    "bandHigh": 28000.0,
    "offerPrice": 22800.0,
-   "refund": "2026-12-22"
-  },
-  {
-   "id": "01013612",
-   "name": "피지티",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261207000174",
-   "prosp_no": null,
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000174",
-   "underwriters": [
-    "한국투자증권",
-    "유안타증권"
-   ],
-   "subStart": "2026-12-17",
-   "subEnd": "2026-12-18",
-   "bandLow": 18000.0,
-   "bandHigh": 20000.0,
-   "offerPrice": 18000.0,
    "refund": "2026-12-22"
   },
   {
