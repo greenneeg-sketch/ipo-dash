@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 18:57",
+ "updated": "2026-12-15 16:32",
  "items": [
   {
    "id": "02032951",
@@ -656,6 +656,26 @@
    "instComp": 217.02
   },
   {
+   "id": "01912128",
+   "name": "태석광학",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261215000287",
+   "prosp_no": null,
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000287",
+   "underwriters": [
+    "신한투자증권",
+    "대신증권"
+   ],
+   "subStart": "2026-12-14",
+   "subEnd": "2026-12-15",
+   "bandLow": 17500.0,
+   "bandHigh": 20200.0,
+   "float": 38.84,
+   "offerPrice": 17500.0,
+   "refund": "2026-12-17"
+  },
+  {
    "id": "00566418",
    "name": "엠디에스코리아",
    "isSpac": false,
@@ -713,26 +733,6 @@
    "bandHigh": 23000.0,
    "float": 24.99,
    "offerPrice": 19000.0,
-   "refund": "2026-12-17"
-  },
-  {
-   "id": "01912128",
-   "name": "태석광학",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261202000378",
-   "prosp_no": null,
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000378",
-   "underwriters": [
-    "신한투자증권",
-    "대신증권"
-   ],
-   "subStart": "2026-12-14",
-   "subEnd": "2026-12-15",
-   "bandLow": 17500.0,
-   "bandHigh": 20200.0,
-   "float": 38.84,
-   "offerPrice": 17500.0,
    "refund": "2026-12-17"
   },
   {
