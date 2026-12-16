@@ -1,22 +1,6 @@
 {
- "updated": "2026-12-15 16:32",
+ "updated": "2026-12-16 13:43",
  "items": [
-  {
-   "id": "02032951",
-   "name": "에스케이증권제14호기업인수목적",
-   "isSpac": true,
-   "isReit": false,
-   "rcept_no": "20261014000196",
-   "prosp_no": "20261014000202",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014000196",
-   "underwriters": [
-    "SK증권"
-   ],
-   "subStart": "2026-10-15",
-   "subEnd": "2026-10-16",
-   "offerPrice": 2000.0,
-   "refund": "2026-10-20"
-  },
   {
    "id": "01540903",
    "name": "크리에이츠",
@@ -324,6 +308,26 @@
    "refund": "2026-11-13"
   },
   {
+   "id": "01403198",
+   "name": "제이앤티지",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261215000498",
+   "prosp_no": "20261109000006",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000498",
+   "underwriters": [
+    "대신증권",
+    "NH투자증권"
+   ],
+   "subStart": "2026-11-12",
+   "subEnd": "2026-11-13",
+   "bandLow": 26400.0,
+   "bandHigh": 31900.0,
+   "float": 28.98,
+   "offerPrice": 26400.0,
+   "refund": "2026-11-17"
+  },
+  {
    "id": "01705740",
    "name": "엠비디",
    "isSpac": false,
@@ -360,26 +364,6 @@
    "bandHigh": 13000.0,
    "float": 45.75,
    "offerPrice": 10000.0,
-   "refund": "2026-11-17"
-  },
-  {
-   "id": "01403198",
-   "name": "제이앤티지",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261104000145",
-   "prosp_no": "20261109000006",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104000145",
-   "underwriters": [
-    "대신증권",
-    "NH투자증권"
-   ],
-   "subStart": "2026-11-12",
-   "subEnd": "2026-11-13",
-   "bandLow": 26400.0,
-   "bandHigh": 31900.0,
-   "float": 28.98,
-   "offerPrice": 26400.0,
    "refund": "2026-11-17"
   },
   {
@@ -619,9 +603,9 @@
    "name": "씨아이에스케미칼",
    "isSpac": false,
    "isReit": false,
-   "rcept_no": "20261127001324",
+   "rcept_no": "20261216000154",
    "prosp_no": null,
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001324",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000154",
    "underwriters": [
     "케이비증권"
    ],
@@ -654,26 +638,6 @@
    "band": "하단미만",
    "lockup": 1.85,
    "instComp": 217.02
-  },
-  {
-   "id": "01912128",
-   "name": "태석광학",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261215000287",
-   "prosp_no": null,
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000287",
-   "underwriters": [
-    "신한투자증권",
-    "대신증권"
-   ],
-   "subStart": "2026-12-14",
-   "subEnd": "2026-12-15",
-   "bandLow": 17500.0,
-   "bandHigh": 20200.0,
-   "float": 38.84,
-   "offerPrice": 17500.0,
-   "refund": "2026-12-17"
   },
   {
    "id": "00566418",
@@ -789,6 +753,26 @@
    "subEnd": "2027-01-12",
    "offerPrice": 2000.0,
    "refund": "2027-01-14"
+  },
+  {
+   "id": "01912128",
+   "name": "태석광학",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261215000440",
+   "prosp_no": null,
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000440",
+   "underwriters": [
+    "신한투자증권",
+    "대신증권"
+   ],
+   "subStart": "2027-01-18",
+   "subEnd": "2027-01-19",
+   "bandLow": 17500.0,
+   "bandHigh": 20200.0,
+   "float": 38.84,
+   "offerPrice": 17500.0,
+   "refund": "2027-01-21"
   },
   {
    "id": "01044092",
