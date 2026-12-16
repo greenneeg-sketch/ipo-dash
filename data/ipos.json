@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 13:43",
+ "updated": "2026-12-17 02:53",
  "items": [
   {
    "id": "01540903",
@@ -700,25 +700,6 @@
    "refund": "2026-12-17"
   },
   {
-   "id": "01013612",
-   "name": "피지티",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261207000174",
-   "prosp_no": "20261214000035",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000174",
-   "underwriters": [
-    "한국투자증권",
-    "유안타증권"
-   ],
-   "subStart": "2026-12-17",
-   "subEnd": "2026-12-18",
-   "bandLow": 18000.0,
-   "bandHigh": 20000.0,
-   "offerPrice": 18000.0,
-   "refund": "2026-12-22"
-  },
-  {
    "id": "01182790",
    "name": "범한메카텍",
    "isSpac": false,
@@ -792,6 +773,25 @@
    "float": 28.73,
    "offerPrice": 7500.0,
    "refund": "2027-01-22"
+  },
+  {
+   "id": "01013612",
+   "name": "피지티",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261216000283",
+   "prosp_no": "20261216000296",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000283",
+   "underwriters": [
+    "한국투자증권",
+    "유안타증권"
+   ],
+   "subStart": "2027-01-26",
+   "subEnd": "2027-01-27",
+   "bandLow": 18000.0,
+   "bandHigh": 20000.0,
+   "offerPrice": 18000.0,
+   "refund": "2027-01-29"
   },
   {
    "id": "02038432",
