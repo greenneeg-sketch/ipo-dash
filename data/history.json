@@ -1874,6 +1874,21 @@
    "high": 2400.0,
    "openReturn": 15.75,
    "highReturn": 20.0
+  },
+  {
+   "id": "01706509",
+   "name": "다비오",
+   "listDate": "2026-12-18",
+   "isSpac": false,
+   "lockup": 0.01,
+   "float": 37.77,
+   "instComp": 74.28,
+   "band": "하단미만",
+   "offerPrice": 10000.0,
+   "open": 15130.0,
+   "high": 28750.0,
+   "openReturn": 51.3,
+   "highReturn": 187.5
   }
  ]
 }
