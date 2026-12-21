@@ -1889,6 +1889,21 @@
    "high": 28750.0,
    "openReturn": 51.3,
    "highReturn": 187.5
+  },
+  {
+   "id": "01860700",
+   "name": "인터엑스",
+   "listDate": "2026-12-21",
+   "isSpac": false,
+   "lockup": 0.08,
+   "float": null,
+   "instComp": 83.81,
+   "band": "하단미만",
+   "offerPrice": 8000.0,
+   "open": 17700.0,
+   "high": 23200.0,
+   "openReturn": 121.25,
+   "highReturn": 190.0
   }
  ]
 }

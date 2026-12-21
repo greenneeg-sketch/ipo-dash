@@ -1,22 +1,22 @@
 {
  "weights": {
-  "lockup": 0.352,
-  "float": 0.125,
-  "instComp": 0.296,
-  "band": 0.227
+  "lockup": 0.35,
+  "float": 0.128,
+  "instComp": 0.298,
+  "band": 0.224
  },
- "n": 88,
+ "n": 89,
  "corr": {
-  "lockup": 0.6317072370764503,
+  "lockup": 0.5918159674712385,
   "float": 0.14617748751440643,
-  "instComp": 0.5580382426130462,
-  "band": 0.45290254947328
+  "instComp": 0.531988169473574,
+  "band": 0.42007363525560826
  },
  "pairs": {
-  "lockup": 45,
+  "lockup": 46,
   "float": 50,
-  "instComp": 41,
-  "band": 88
+  "instComp": 42,
+  "band": 89
  },
- "updated": "2026-12-18 10:25"
+ "updated": "2026-12-21 10:08"
 }

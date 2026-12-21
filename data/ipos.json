@@ -1,65 +1,6 @@
 {
- "updated": "2026-12-20 22:10",
+ "updated": "2026-12-21 10:08",
  "items": [
-  {
-   "id": "01540903",
-   "name": "크리에이츠",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261019000283",
-   "prosp_no": "20261019000286",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000283",
-   "underwriters": [
-    "삼성증권"
-   ],
-   "subStart": "2026-10-20",
-   "subEnd": "2026-10-21",
-   "bandLow": 15000.0,
-   "bandHigh": 18000.0,
-   "offerPrice": 15000.0,
-   "band": "하단",
-   "float": 39.43,
-   "refund": "2026-10-23"
-  },
-  {
-   "id": "01965157",
-   "name": "한화플러스제6호스팩",
-   "isSpac": true,
-   "isReit": false,
-   "rcept_no": "20261019000182",
-   "prosp_no": "20261019000187",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000182",
-   "underwriters": [
-    "한화투자증권"
-   ],
-   "subStart": "2026-10-20",
-   "subEnd": "2026-10-21",
-   "offerPrice": 2000.0,
-   "lockup": 0.0,
-   "refund": "2026-10-23"
-  },
-  {
-   "id": "01543043",
-   "name": "티앤이코리아",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261016000158",
-   "prosp_no": "20261016000162",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000158",
-   "underwriters": [
-    "신한투자증권"
-   ],
-   "subStart": "2026-10-20",
-   "subEnd": "2026-10-21",
-   "bandLow": 12600.0,
-   "bandHigh": 15300.0,
-   "offerPrice": 15300.0,
-   "band": "상단",
-   "lockup": 29.52,
-   "float": 31.29,
-   "instComp": 1041.02,
-   "refund": "2026-10-23"
-  },
   {
    "id": "01649408",
    "name": "인텔리빅스",
@@ -599,25 +540,6 @@
    "instComp": 83.81
   },
   {
-   "id": "01077540",
-   "name": "씨아이에스케미칼",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261216000154",
-   "prosp_no": null,
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000154",
-   "underwriters": [
-    "케이비증권"
-   ],
-   "subStart": "2026-12-10",
-   "subEnd": "2026-12-11",
-   "bandLow": 5400.0,
-   "bandHigh": 6800.0,
-   "float": 37.71,
-   "offerPrice": 5000.0,
-   "refund": "2026-12-15"
-  },
-  {
    "id": "01135039",
    "name": "데스틴파워",
    "isSpac": false,
@@ -773,6 +695,25 @@
    "float": 28.73,
    "offerPrice": 7500.0,
    "refund": "2027-01-22"
+  },
+  {
+   "id": "01077540",
+   "name": "씨아이에스케미칼",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261216000154",
+   "prosp_no": "20261221000016",
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000154",
+   "underwriters": [
+    "케이비증권"
+   ],
+   "subStart": "2027-01-21",
+   "subEnd": "2027-01-22",
+   "bandLow": 5000.0,
+   "bandHigh": 6000.0,
+   "float": 37.71,
+   "offerPrice": 5000.0,
+   "refund": "2027-01-26"
   },
   {
    "id": "01013612",
