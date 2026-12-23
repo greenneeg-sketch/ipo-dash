@@ -1919,6 +1919,21 @@
    "high": 18490.0,
    "openReturn": 188.5,
    "highReturn": 208.17
+  },
+  {
+   "id": "00566418",
+   "name": "엠디에스코리아",
+   "listDate": "2026-12-23",
+   "isSpac": false,
+   "lockup": null,
+   "float": 31.73,
+   "instComp": 879.92,
+   "band": "상단",
+   "offerPrice": 11500.0,
+   "open": 23500.0,
+   "high": 26500.0,
+   "openReturn": 104.35,
+   "highReturn": 130.43
   }
  ]
 }

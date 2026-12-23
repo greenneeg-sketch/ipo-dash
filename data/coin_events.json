@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-23 04:57",
+ "updated": "2026-12-23 11:07",
  "status": {
   "업비트": {
    "ok": false,
-   "error": "429 Client Error: Too Many Requests for url: https://api-manager.upbit.com/api/v1/announcements?os=web&page=1&per_page=40&category=all"
+   "error": "403 Client Error: Forbidden for url: https://api-manager.upbit.com/api/v1/announcements?os=web&page=1&per_page=40&category=all"
   },
   "빗썸": {
    "ok": false,
@@ -11,10 +11,20 @@
   },
   "코인원": {
    "ok": true,
-   "count": 24
+   "count": 25
   }
  },
  "items": [
+  {
+   "id": "coinone-6071",
+   "title": "이벤트 [거래 인증 이벤트] USDC 거래 인증하면 100% 혜택 드려요! 2026-12-23",
+   "date": "",
+   "url": "https://coinone.co.kr/info/notice/6071",
+   "exchange": "코인원",
+   "urgent": false,
+   "rewardWon": null,
+   "found": "2026-12-23 11:07"
+  },
   {
    "id": "coinone-6055",
    "title": "이벤트 코인원에 오신 걸 환영해요! 미션 성공하고 총 30,000P 받아요 2026-12-17",
