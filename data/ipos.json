@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 11:07",
+ "updated": "2026-12-23 20:21",
  "items": [
   {
    "id": "02036869",
@@ -610,6 +610,25 @@
    "float": 28.73,
    "offerPrice": 7500.0,
    "refund": "2027-01-22"
+  },
+  {
+   "id": "01076240",
+   "name": "비앤비코리아",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261223000712",
+   "prosp_no": null,
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000712",
+   "underwriters": [
+    "미래에셋증권"
+   ],
+   "subStart": "2027-01-21",
+   "subEnd": "2027-01-22",
+   "bandLow": 60000.0,
+   "bandHigh": 70000.0,
+   "float": 33.01,
+   "offerPrice": 60000.0,
+   "refund": "2027-01-26"
   },
   {
    "id": "01077540",
