@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 04:31",
+ "updated": "2026-12-24 11:24",
  "items": [
   {
    "id": "02036869",
@@ -562,7 +562,7 @@
    "isSpac": true,
    "isReit": false,
    "rcept_no": "20261202000422",
-   "prosp_no": null,
+   "prosp_no": "20261224000063",
    "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000422",
    "underwriters": [
     "BNK투자증권"

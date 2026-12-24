@@ -1934,6 +1934,21 @@
    "high": 26500.0,
    "openReturn": 104.35,
    "highReturn": 130.43
+  },
+  {
+   "id": "01950720",
+   "name": "제논",
+   "listDate": "2026-12-24",
+   "isSpac": false,
+   "lockup": null,
+   "float": 29.07,
+   "instComp": null,
+   "band": "하단미만",
+   "offerPrice": 8000.0,
+   "open": 25300.0,
+   "high": 26000.0,
+   "openReturn": 216.25,
+   "highReturn": 225.0
   }
  ]
 }
