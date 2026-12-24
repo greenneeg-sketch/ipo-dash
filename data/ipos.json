@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 11:24",
+ "updated": "2026-12-24 20:21",
  "items": [
   {
    "id": "02036869",
@@ -537,26 +537,6 @@
    "refund": "2026-12-17"
   },
   {
-   "id": "01182790",
-   "name": "범한메카텍",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261207000209",
-   "prosp_no": null,
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000209",
-   "underwriters": [
-    "NH투자증권",
-    "유진증권",
-    "BNK투자증권"
-   ],
-   "subStart": "2026-12-17",
-   "subEnd": "2026-12-18",
-   "bandLow": 22800.0,
-   "bandHigh": 28000.0,
-   "offerPrice": 22800.0,
-   "refund": "2026-12-22"
-  },
-  {
    "id": "02057525",
    "name": "비엔케이제4호기업인수목적",
    "isSpac": true,
@@ -648,6 +628,26 @@
    "float": 37.71,
    "offerPrice": 5000.0,
    "refund": "2027-01-26"
+  },
+  {
+   "id": "01182790",
+   "name": "범한메카텍",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261224000178",
+   "prosp_no": null,
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000178",
+   "underwriters": [
+    "NH투자증권",
+    "유진증권",
+    "BNK투자증권"
+   ],
+   "subStart": "2027-01-25",
+   "subEnd": "2027-01-26",
+   "bandLow": 22800.0,
+   "bandHigh": 28000.0,
+   "offerPrice": 22800.0,
+   "refund": "2027-01-28"
   },
   {
    "id": "01013612",
