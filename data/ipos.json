@@ -1,23 +1,6 @@
 {
- "updated": "2026-12-26 19:54",
+ "updated": "2026-12-27 02:59",
  "items": [
-  {
-   "id": "02036869",
-   "name": "아이엠스팩1호",
-   "isSpac": true,
-   "isReit": false,
-   "rcept_no": "20261022000373",
-   "prosp_no": "20261022000376",
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022000373",
-   "underwriters": [
-    "아이엠증권"
-   ],
-   "subStart": "2026-10-26",
-   "subEnd": "2026-10-27",
-   "offerPrice": 2000.0,
-   "lockup": 0.0,
-   "refund": "2026-10-29"
-  },
   {
    "id": "01835829",
    "name": "바로팜",
@@ -686,19 +669,6 @@
    "float": 34.6,
    "offerPrice": 7000.0,
    "refund": "2027-02-05"
-  },
-  {
-   "id": "02038432",
-   "name": "SimwonAmericaCorp.",
-   "isSpac": false,
-   "isReit": false,
-   "rcept_no": "20261012000149",
-   "prosp_no": null,
-   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012000149",
-   "underwriters": [],
-   "subStart": null,
-   "subEnd": null,
-   "offerPrice": 26784.0
   }
  ]
 }
