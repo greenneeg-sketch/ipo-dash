@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 11:26",
+ "updated": "2026-12-31 21:08",
  "items": [
   {
    "id": "01835829",
@@ -561,7 +561,7 @@
    "isSpac": false,
    "isReit": false,
    "rcept_no": "20261221000229",
-   "prosp_no": null,
+   "prosp_no": "20261231000330",
    "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000229",
    "underwriters": [
     "한국투자증권"
@@ -669,6 +669,18 @@
    "float": 34.6,
    "offerPrice": 7000.0,
    "refund": "2027-02-05"
+  },
+  {
+   "id": "01557028",
+   "name": "디알엑스",
+   "isSpac": false,
+   "isReit": false,
+   "rcept_no": "20261231000549",
+   "prosp_no": null,
+   "dartUrl": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000549",
+   "underwriters": [],
+   "subStart": null,
+   "subEnd": null
   }
  ]
 }
